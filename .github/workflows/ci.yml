@@ -103,6 +103,9 @@ jobs:
             echo "::error::Dockerfile usa imágenes base sin digest. Ejecuta scripts/pin-docker-bases.sh y confirma el cambio."
             exit 1
           fi
+      - name: Build and validate full Docker image
+        run: bash scripts/validate-docker.sh
+
       - name: Build and validate the deployment snapshot
         env:
           EXPECTED_SOURCE_SHA: ${{ github.sha }}

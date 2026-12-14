@@ -44,3 +44,18 @@ assert.equal(run("tools", 0, 11, 1).rows.length, 2);
 assert.equal(run("tools", 0, 3, 1).rows[2][1], 5);
 assert.match(run("evaluation", 1).summary, /Diferencia: 0 pp/);
 console.log("15 laboratorios: determinismo, ejemplos manuales e invariantes de controles OK.");
+
+// Oráculos independientes de las recurrencias por teselas y del softmax estable.
+const dense = (Math.exp(0) + 3*Math.exp(1) + 2*Math.exp(4) - Math.exp(2))
+  / (1 + Math.exp(1) + Math.exp(4) + Math.exp(2));
+for (let tile = 1; tile <= 4; tile++) {
+  const [, , denominator, accumulator] = run("flash", tile).rows.at(-1)!;
+  assert.ok(Math.abs(Number(accumulator)/Number(denominator) - dense) < 2e-6);
+}
+for (const c of [0, 1000]) {
+  const probabilities = run("softmax", 1, 0, c).rows.map(row => row[2]);
+  assert.deepEqual(probabilities, [Math.E, Math.E, 1].map(x => Number((x/(2*Math.E+1)).toFixed(6))));
+}
+for (const lab of labs) {
+  for (const [label] of lab.sources) assert.ok(!label.includes("·"), label);
+}

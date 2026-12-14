@@ -281,7 +281,7 @@ export function CapacityView(props: Props) {
             </table>
           </div>
           <p className="muted small">
-            Por qué difieren tanto: la KV cache por token depende de capas x KV heads x head_dim, no del número de
+            Por qué difieren tanto: la KV cache por token depende de capas x cabeceras KV x head_dim, no del número de
             parámetros. Gemma 3 guarda solo 1024 tokens en 40 de sus 48 capas, y DeepSeek-V2-Lite cachea un latente de
             576 valores por capa en lugar de claves y valores completos.
           </p>

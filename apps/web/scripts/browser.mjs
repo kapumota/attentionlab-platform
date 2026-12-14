@@ -12,6 +12,8 @@ async function testPage(browser, name, device) {
   const context = await browser.newContext(device);
   const page = await context.newPage();
   const clientErrors = [];
+  page.on("console", message => { if (message.type() === "error") clientErrors.push(message.text()); });
+  page.on("response", response => { if (response.status() >= 400) clientErrors.push(response.url()); });
   page.on("pageerror", error => clientErrors.push(error.message));
   try {
     await page.goto(base);
@@ -117,6 +119,8 @@ async function testPage(browser, name, device) {
     await page.getByLabel("Secuencia", { exact: true }).selectOption("1");
     assert.match(await map.locator("caption").innerText(), /Secuencia 2/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${name}: atención overflow`);
+    await page.reload();
+    await page.getByLabel("Modelo", { exact: true }).waitFor();
     assert.deepEqual(clientErrors, []);
     console.log(`PASS ${name}: 4 áreas, 15 laboratorios, ${controls} controles, planificador, KV por capa y atención real.`);
   } finally {

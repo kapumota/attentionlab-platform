@@ -10,7 +10,18 @@ root=$(cd "$(dirname "$0")/.." && pwd -P)
 context=$(cd "${1:-$root}" && pwd -P)
 cd "$root"
 IMAGE="attentionlab-ai:$(sed -n 's/^APP_VERSION = "\(.*\)"$/\1/p' apps/api/app/version.py)"
-docker build -t "$IMAGE" "$context"
+if [[ "$context" == "$root" ]]; then
+  unset EXPECTED_SOURCE_SHA
+else
+  : "${EXPECTED_SOURCE_SHA:?La instantánea requiere el SHA auditado}"
+  [[ "$EXPECTED_SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 2
+fi
+unset EXPECTED_VERSION
+iid=$(mktemp)
+trap 'rm -f "$iid"' EXIT
+docker build --iidfile "$iid" -t "$IMAGE" "$context"
+IMAGE=$(cat "$iid")
+rm -f "$iid"
 container=$(docker run -d -p 127.0.0.1::7860 "$IMAGE")
 trap 'docker rm -f "$container" >/dev/null' EXIT
 address=$(docker port "$container" 7860/tcp)

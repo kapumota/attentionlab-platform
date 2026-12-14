@@ -123,7 +123,7 @@ export function App() {
       </main>
 
       <footer className="foot">
-        Attention AI Lab v3.0.0-rc6 · Cálculo analítico L0 en el navegador · API en <a href="./docs">/docs</a> ·{" "}
+        Attention AI Lab v3.0.0 · Cálculo analítico L0 en el navegador · API en <a href="./docs">/docs</a> ·{" "}
         <a href="https://github.com/kapumota/attentionlab-ai">código</a>
       </footer>
     </div>

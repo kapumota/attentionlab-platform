@@ -25,7 +25,7 @@ bash scripts/validate-docker.sh
 4. Confirma en los logs de Hugging Face el commit construido. Ejecuta las pruebas de URL y navegador del Space.
 
 ```bash
-HF_SPACE_URL=https://usuario-space.hf.space bash scripts/validate-hf-space.sh
+EXPECTED_SOURCE_SHA="$(git rev-parse HEAD)" HF_SPACE_URL=https://usuario-space.hf.space bash scripts/validate-hf-space.sh
 BASE_URL=https://usuario-space.hf.space npm --prefix apps/web run browser
 ```
 
@@ -35,6 +35,9 @@ El smoke comprueba HTML, JavaScript, health con versión, catálogo, solicitudes
 ## Verificar la instantánea local
 
 ```bash
-python scripts/deploy-hf-space.py --stage-dir /tmp/attentionlab-space
-bash scripts/validate-docker.sh /tmp/attentionlab-space
+test -z "$(git status --porcelain)" || exit 1
+export EXPECTED_SOURCE_SHA="$(git rev-parse HEAD)"
+stage="$(mktemp -d)/snapshot"
+python scripts/deploy-hf-space.py --source-sha "$EXPECTED_SOURCE_SHA" --stage-dir "$stage"
+bash scripts/validate-docker.sh "$stage"
 ```

@@ -61,7 +61,7 @@ PYTHONPATH=apps/api python -m pytest apps/api/tests -q
 
 ## Más información
 
-- [Reglas para quien modifique el código](CLAUDE.md)
+- [Reglas para quien modifique el código](docs/REGLAS_DESARROLLO.md)
 - [Despliegue en Hugging Face](docs/DESPLIEGUE.md)
 - [Auditorías de versiones anteriores](docs/auditoria/)
 - [Manifiesto del catálogo](models/manifest.json)

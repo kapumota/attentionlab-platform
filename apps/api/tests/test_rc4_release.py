@@ -14,8 +14,8 @@ def test_core_package_version_matches_app_version():
     assert version == APP_VERSION.replace("-", "")
 
 
-def test_claude_md_points_to_core_package():
-    text = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
+def test_development_rules_points_to_core_package():
+    text = (ROOT / "docs/REGLAS_DESARROLLO.md").read_text(encoding="utf-8")
     assert "apps/api/attentionlab_core/" in text
 
 

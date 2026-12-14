@@ -1,6 +1,6 @@
 # Reglas del proyecto
 
-Estas reglas aplican a cualquier persona o agente que modifique el repositorio.
+Estas reglas aplican a cualquier persona que modifique el repositorio.
 
 ## Pregunta central
 
@@ -18,13 +18,13 @@ El producto responde una pregunta: ¿cabe el modelo X, con contexto T y N conver
 
 - Cálculo: `apps/api/attentionlab_core/` (paquete `attentionlab-core`, Python puro sin dependencias). `apps/api/app/core/capacity.py` y `model_spec.py` solo reexportan por compatibilidad; no agregues lógica ahí. `apps/web/src/capacity/core.ts` es una copia verificada por `npm run parity`.
 - Catálogo: `apps/api/app/core/catalog.py`. Tras editarlo, ejecutar `PYTHONPATH=apps/api python scripts/export-model-catalog.py`.
-- Versión: `apps/api/app/version.py`. `apps/api/pyproject.toml` debe declarar la misma versión en formato PEP 440 (por ejemplo `3.0.0-rc5` se escribe `3.0.0rc5`); una prueba lo verifica.
+- Versión: `apps/api/app/version.py`. `apps/api/pyproject.toml` debe declarar la misma versión en formato PEP 440 (por ejemplo `3.0.0-rc6` se escribe `3.0.0rc6`); una prueba lo verifica.
 - Atención real: `apps/web/src/data/real-attention.json`, generado solo con `validation/attention/capture.py` sobre el checkpoint fijado. No se edita a mano.
 
 ## Dependencias
 
 - Python se instala solo desde `apps/api/requirements.lock` y `requirements-dev.lock`, con `--require-hashes`. Para cambiar una versión, edita `requirements.txt` o `requirements-dev.txt` y ejecuta `make lock`.
-- Las imágenes base del Dockerfile se fijan por digest con `make pin-docker`. CI avisa si no lo están.
+- Las imágenes base del Dockerfile se fijan por digest con `make pin-docker`. CI falla si no lo están.
 - Los motores de validación están fijados en `validation/MOTORES.md` y `validation/requirements-vllm.txt`.
 
 ## Superficie pública
@@ -49,3 +49,8 @@ bash scripts/reproduce-paper-portable.sh
 ## Despliegue
 
 El Space se actualiza solo con el workflow "Sync to Hugging Face Space". Sube una instantánea sin binarios y poda únicamente `apps/` y `models/` del Space, para que no queden archivos de versiones anteriores dentro de la imagen.
+
+## Seguridad y validación
+
+Mantener los límites de solicitudes, las pruebas de entradas inválidas y KaTeX con `trust: false`. No registrar credenciales ni incorporarlas a la imagen. Usar solo los secretos del entorno de producción en el flujo autorizado.
+Verificar la imagen completa y la instantánea por separado. La copia local admite un SHA nulo. En despliegue se exige el SHA completo de la revisión validada y navegación real en escritorio y móvil.

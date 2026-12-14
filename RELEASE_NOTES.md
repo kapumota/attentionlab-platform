@@ -1,34 +1,36 @@
-# Attention AI Lab 3.0.0-rc6
+# Attention AI Lab 3.0.0
 
-Candidato de ingeniería. Construcción aislada del wheel, bloqueos con hashes y controles de integración.
+Version preparada para el cierre de ingenieria de software.
 
-## Historial RC5
+## Funcionalidades
 
-Versión candidata. No está publicada en el Space, que todavía sirve la 1.1.0-dev.
+- Planificador analitico de capacidad de inferencia.
+- Contabilidad de pesos y KV cache.
+- Quince laboratorios matematicos y computacionales.
+- Visualizacion de atencion real de Qwen2.5 0.5B.
+- Paquete Python attentionlab-core.
+- API FastAPI y frontend React.
 
-## Qué es
+## Validacion de publicacion
 
-Un planificador que responde si un modelo real cabe en una GPU con un contexto y una concurrencia dados, a partir de su `config.json`. Desglosa pesos y KV cache, y calcula el contexto máximo y las conversaciones máximas. Incluye 15 laboratorios calculables a mano, una pantalla de atención real de Qwen2.5 0.5B y el paquete `attentionlab-core` sin dependencias.
+La publicacion requiere:
 
-## Cambios desde la rc4
+- Pruebas de backend y frontend.
+- Pruebas de navegador.
+- Construccion y validacion Docker.
+- CI y reproducibilidad cientifica.
+- Sync to Hugging Face Space.
+- Comprobacion de la version y SHA desplegados.
 
-- Se eliminaron todos los módulos heredados con datos sintéticos. La API pública tiene cuatro rutas y el frontend no depende de ninguna.
-- Dependencias Python con hashes en Docker y CI; motores de validación con versión fijada.
-- Documentación reducida a lo vigente.
+## Limites de la evidencia cientifica
 
-## Nivel de evidencia
+- L0: contabilidad analitica.
+- L1: validacion del modelo logico del articulo.
+- L2: piloto llama.cpp en CPU; vLLM pendiente.
+- L3: mediciones NVML en GPU pendientes.
+- Cinco modelos con acceso restringido pendientes de verificar.
 
-- L0 completo para las familias soportadas. Seis modelos del catálogo tienen dimensiones contrastadas con cabeceras SafeTensors; cinco con acceso restringido siguen sin verificar.
-- L1 solo para el modelo lógico del artículo.
-- L2 con un piloto de llama.cpp en CPU que verifica bytes por elemento. vLLM pendiente.
-- L3 sin corridas en GPU.
+Las investigaciones experimentales pendientes no constituyen
+funcionalidades certificadas por esta version.
 
-## Pendiente antes de publicar
-
-1. Abrir el PR para que CI construya la imagen Docker por primera vez, y ejecutar `make pin-docker` en una máquina con Docker para fijar las imágenes base.
-2. Ejecutar el workflow "Sync to Hugging Face Space" y `scripts/validate-hf-space.sh` contra el Space.
-3. Corridas L2 con vLLM y L3 con NVML en la RTX 4080 SUPER (`docs/CAMPANA_PAPERS.md`).
-4. Verificar los cinco `config.json` con acceso restringido (Llama 3.x, Gemma 2/3).
-5. Opcional: regenerar la captura de atención con `validation/attention/frases-dependencias.txt` para mostrar dependencias lejanas.
-
-Historial completo en `CHANGELOG.md`.
+Historial completo en CHANGELOG.md.

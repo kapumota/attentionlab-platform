@@ -2,6 +2,22 @@
 
 Entradas de la más reciente a la más antigua.
 
+#### v3.0.0 - Version estable
+
+- Consolidacion de las correcciones de RC6.
+- Unificacion de versiones del backend, frontend y paquete Python.
+- Publicacion condicionada a las validaciones de software y despliegue.
+- Preservacion de los artefactos y resultados cientificos.
+
+#### v3.0.0-rc6 - Cierre de ingenieria
+
+- Aislamiento de las pruebas HTTP y de navegador.
+- Proteccion del renderizado matematico.
+- Validacion de Docker y Hugging Face por revision.
+- Reorganizacion de las reglas de desarrollo.
+- Construccion aislada del paquete Python.
+- Ampliacion de las pruebas de regresion.
+
 #### v3.0.0-rc5 - Sin deuda heredada y dependencias fijadas
 
 #### Eliminado

@@ -188,3 +188,8 @@ li { margin: 4px 0; }
 .attn-fill { display: block; height: 100%; background: rgb(29, 155, 119); }
 .attn-val { text-align: right; font-variant-numeric: tabular-nums; }
 .window-control { max-width: 420px; }
+
+/* Locally rendered LaTeX: preserve the layout on narrow screens. */
+.math-formula { min-width: 0; max-width: 100%; background: #eef2ed; padding: .65rem; border-radius: 8px; }
+.math-equation { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .15rem 0; }
+.math-equation .katex-display { margin: .5rem 0; }

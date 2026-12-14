@@ -27,6 +27,16 @@ async function testPage(browser, name, device) {
         await page.getByRole("navigation", { name: "Laboratorios", exact: true }).getByRole("button", { name: lab.title, exact: true }).click();
         const panel = page.getByRole("region", { name: "Ejemplo interactivo" });
         await page.getByRole("heading", { name: lab.title, exact: true }).waitFor();
+        const math = page.getByRole("region", { name: "Ecuaciones del laboratorio", exact: true });
+        assert.equal(await math.locator(".katex").count(), lab.formula.length, `${name}: ${lab.id} ecuaciones`);
+        assert.equal(await math.locator("math").count(), lab.formula.length, `${name}: ${lab.id} MathML`);
+        assert.equal(await math.locator(".katex-error").count(), 0, lab.id);
+        if (lab.manualFormula) {
+          const manual = page.getByRole("region", { name: "Ecuaciones del ejemplo manual", exact: true });
+          assert.equal(await manual.locator(".katex").count(), lab.manualFormula.length, lab.id);
+          assert.equal(await manual.locator("math").count(), lab.manualFormula.length, lab.id);
+          assert.equal(await manual.locator(".katex-error").count(), 0, lab.id);
+        }
         const original = await panel.locator("tbody").innerText() + await panel.getByRole("status").innerText();
         for (const control of lab.controls) {
           const element = panel.getByRole("slider", { name: control.label, exact: true });
@@ -41,7 +51,13 @@ async function testPage(browser, name, device) {
         const solution = page.getByText("Ver solución", { exact: true });
         await solution.click();
         await page.getByText(lab.answer, { exact: true }).waitFor();
-        assert.equal(await page.getByRole("link", { name: lab.sources[0][0], exact: true }).count(), 1);
+        const references = page.getByText("Consultar referencias bibliográficas", { exact: true });
+        const source = page.getByRole("link", { name: lab.sources[0][0], exact: true });
+        assert.equal(await source.count(), 0, `${lab.id}: referencias visibles inicialmente`);
+        await references.click();
+        await source.waitFor({ state: "visible" });
+        await references.click();
+        assert.equal(await source.count(), 0, `${lab.id}: referencias visibles al cerrar`);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${name}: ${lab.id} overflow`);
       }
     }
@@ -95,8 +111,8 @@ async function testPage(browser, name, device) {
     const first = await map.locator("tbody").innerText();
     assert.equal(await map.locator("tbody tr").first().locator("td").nth(1).innerText(), "0.0000");
     await page.getByLabel("Capa", { exact: true }).selectOption({ value: "23" });
-    await page.getByLabel("Cabeza de consulta", { exact: true }).selectOption({ value: "13" });
-    assert.match(await map.locator("caption").innerText(), /capa 24, cabeza 14/);
+    await page.getByLabel("Cabecera de consulta", { exact: true }).selectOption({ value: "13" });
+    assert.match(await map.locator("caption").innerText(), /capa 24, cabecera 14/);
     assert.notEqual(await map.locator("tbody").innerText(), first);
     await page.getByLabel("Secuencia", { exact: true }).selectOption("1");
     assert.match(await map.locator("caption").innerText(), /Secuencia 2/);

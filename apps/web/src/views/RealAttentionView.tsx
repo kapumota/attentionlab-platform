@@ -35,7 +35,7 @@ function AttentionExplorer({ capture }: { capture: Capture }) {
   const examples = capture.examples;
   const [exampleIndex, setExample] = useState(0);
   const [layer, setLayer] = useState(11);
-  const [head, setHead] = useState(-1); // -1 = promedio de cabezas
+  const [head, setHead] = useState(-1); // -1 = promedio de cabeceras
   const example = examples[exampleIndex];
   const n = example.tokens.length;
   const [query, setQuery] = useState(n - 1);
@@ -78,9 +78,9 @@ function AttentionExplorer({ capture }: { capture: Capture }) {
             {indices(example.layers.length).map((i) => <option key={i} value={i}>{i + 1}</option>)}
           </select>
         </label>
-        <label>Cabeza
-          <select aria-label="Cabeza de consulta" value={head} onChange={(e) => setHead(Number(e.target.value))}>
-            <option value={-1}>Promedio de las 14</option>
+        <label>Cabecera
+          <select aria-label="Cabecera de consulta" value={head} onChange={(e) => setHead(Number(e.target.value))}>
+            <option value={-1}>Promedio de las 14 cabeceras</option>
             {indices(example.layers[layer].length).map((i) => <option key={i} value={i}>{i + 1}</option>)}
           </select>
         </label>
@@ -122,7 +122,7 @@ function AttentionExplorer({ capture }: { capture: Capture }) {
       {q > 0 && s.sinkMass >= 0.3 && (
         <p className="muted small">
           El primer token recibe el {pct(s.sinkMass)}. Es un patrón conocido como <a href={SINK_PAPER}>attention sink</a>:
-          muchas cabezas lo usan como depósito de la atención que no necesitan. No significa que el modelo esté
+          muchas cabeceras lo usan como depósito de la atención que no necesitan. No significa que el modelo esté
           «pensando» en esa palabra.
         </p>
       )}
@@ -152,7 +152,7 @@ function AttentionExplorer({ capture }: { capture: Capture }) {
       <summary>Ver la matriz completa</summary>
       <div className="table-wrap" role="region" aria-label="Mapa de probabilidades de atención" tabIndex={0}>
         <table className="attention-map">
-          <caption>Secuencia {exampleIndex + 1}, capa {layer + 1}, {head < 0 ? "promedio de cabezas" : `cabeza ${head + 1}`}</caption>
+          <caption>Secuencia {exampleIndex + 1}, capa {layer + 1}, {head < 0 ? "promedio de cabeceras" : `cabecera ${head + 1}`}</caption>
           <thead><tr><th scope="col">Consulta / clave</th>
             {pieces.map((p, i) => <th scope="col" key={i} title={`ID ${example.tokens[i].id}`}>{i + 1}. {p.text}</th>)}
           </tr></thead>
@@ -170,7 +170,7 @@ function AttentionExplorer({ capture }: { capture: Capture }) {
       <p>
         {capture.model} · revisión {capture.revision.slice(0, 12)} · Apache-2.0 · Transformers {capture.runtime.transformers} ·
         PyTorch {capture.runtime.torch} · FP32, atención eager, CPU. Las filas suman 1 y las posiciones futuras valen 0.
-        Los pesos de atención describen esta cabeza en este forward; no son una explicación causal de la salida.
+        Los pesos de atención describen esta cabecera en este forward; no son una explicación causal de la salida.
       </p>
       <ul>
         <li><a href={`https://huggingface.co/${capture.model}/tree/${capture.revision}`}>Checkpoint fijado</a></li>

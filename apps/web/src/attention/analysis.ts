@@ -15,7 +15,7 @@ export function sentenceFromPieces(pieces: string[]): string {
   return pieces.map((p) => p.replace(/Ġ/g, " ").replace(/Ċ/g, "\n")).join("").trim();
 }
 
-/** Promedio de las filas de varias cabezas. Cada fila sigue sumando 1. */
+/** Promedio de las filas de varias cabeceras. Cada fila sigue sumando 1. */
 export function averageHeads(heads: Matrix[]): Matrix {
   const n = heads[0].length;
   return Array.from({ length: n }, (_, i) =>

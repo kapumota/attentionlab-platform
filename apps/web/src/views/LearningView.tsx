@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { MathFormula } from "../components/MathFormula";
 import { labs, type Area, type Lab } from "../labs/curriculum";
 
 function Experiment({ lab }: { lab: Lab }) {
@@ -8,7 +9,7 @@ function Experiment({ lab }: { lab: Lab }) {
     <section className="card">
       <h2 id="lab-title">{lab.title}</h2>
       <p>{lab.theory}</p>
-      <pre className="formula">{lab.formula}</pre>
+      <MathFormula equations={lab.formula} />
       <h3>Algoritmo</h3>
       <p>{lab.algorithm}</p>
     </section>
@@ -36,11 +37,14 @@ function Experiment({ lab }: { lab: Lab }) {
     </section>
     <section className="card">
       <h3>Ejemplo manual</h3><p>{lab.manual}</p>
+      {lab.manualFormula && <MathFormula equations={lab.manualFormula} label="Ecuaciones del ejemplo manual" />}
       <h3>Código de referencia</h3><pre><code>{lab.code}</code></pre>
       <h3>Ejercicio</h3><p>{lab.exercise}</p>
       <details><summary>Ver solución</summary><p>{lab.answer}</p></details>
-      <h3>Fuentes primarias</h3>
-      <ul>{lab.sources.map(([name, url]) => <li key={url}><a href={url}>{name}</a></li>)}</ul>
+      <details>
+        <summary>Consultar referencias bibliográficas</summary>
+        <ul>{lab.sources.map(([name, url]) => <li key={url}><a href={url}>{name}</a></li>)}</ul>
+      </details>
     </section>
   </div>;
 }

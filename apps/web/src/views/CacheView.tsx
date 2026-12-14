@@ -58,7 +58,7 @@ export function CacheView({ model, modelId, onModelId, query }: Props) {
           Al generar texto, el modelo guarda las claves y valores de cada token anterior en cada capa para no
           recalcularlos. Esa es la KV cache. Crece con el contexto y con el número de conversaciones simultáneas, y en
           contexto largo ocupa más memoria que los propios pesos. Las arquitecturas recientes la reducen de tres formas:
-          compartiendo claves entre heads (GQA), limitando algunas capas a una ventana de tokens recientes (SWA) o
+          compartiendo claves entre cabeceras (GQA), limitando algunas capas a una ventana de tokens recientes (SWA) o
           comprimiendo claves y valores en un latente (MLA).
         </p>
         <label className="inline">

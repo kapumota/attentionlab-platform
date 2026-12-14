@@ -1,11 +1,17 @@
 import assert from "node:assert/strict";
+import katex from "katex";
 import { labs, softmax } from "../src/labs/curriculum.ts";
 
 assert.equal(new Set(labs.map(lab => lab.id)).size, 15);
 for (const lab of labs) {
   const defaults = lab.controls.map(control => control.initial);
   const initial = lab.run(...defaults);
-  assert.ok(lab.theory && lab.formula && lab.algorithm && lab.manual && lab.code && lab.exercise && lab.answer && lab.sources.length);
+  assert.ok(lab.theory && lab.formula.length && lab.algorithm && lab.manual && lab.code && lab.exercise && lab.answer && lab.sources.length);
+  for (const tex of [...lab.formula, ...(lab.manualFormula ?? [])]) {
+    const html = katex.renderToString(tex, { displayMode: true, output: "htmlAndMathml", throwOnError: true, strict: "error", trust: false });
+    assert.match(html, /<math\b/, `${lab.id}: MathML ausente`);
+    assert.doesNotMatch(html, /class="katex-error"/, lab.id);
+  }
   for (const [i, control] of lab.controls.entries()) {
     for (const value of [control.min, control.max]) {
       const inputs = defaults.map((old, j) => i === j ? value : old);

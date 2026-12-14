@@ -7,7 +7,7 @@ export type Lab = {
   exercise: string; answer: string; sources: [string, string][];
 };
 
-const transformer: [string, string] = ["Vaswani et al. · Attention Is All You Need", "https://arxiv.org/abs/1706.03762"];
+const transformer: [string, string] = ["Vaswani et al. - Attention Is All You Need", "https://arxiv.org/abs/1706.03762"];
 const fmt = (x: number) => Number(x.toFixed(6));
 const dot = (a: number[], b: number[]) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 export function softmax(xs: number[]): number[] {
@@ -49,7 +49,7 @@ export const labs: Lab[] = [
     },
     exercise: "Lleva el desplazamiento a 1000. ¿Qué se conserva y qué fallaría si aplicas exp directamente?",
     answer: "Las probabilidades se conservan. exp(1000) desborda en binary64, mientras que exp(z−max(z)) siempre es ≤ 1.",
-    sources: [["Blanchard, Higham y Higham · Log-sum-exp and softmax", "https://doi.org/10.1093/imanum/draa038"]]
+    sources: [["Blanchard, Higham y Higham - Log-sum-exp and softmax", "https://doi.org/10.1093/imanum/draa038"]]
   },
   {
     id: "attention", area: "math", title: "Self-attention y cross-attention",
@@ -98,7 +98,7 @@ export const labs: Lab[] = [
     },
     exercise:"Si T < W, ¿qué relación hay entre GQA global y el almacenamiento SWA?",
     answer:"Ambos retienen T posiciones y utilizan la misma cantidad de valores en este ejemplo.",
-    sources:[transformer,["Shazeer · Multi-Query Attention","https://arxiv.org/abs/1911.02150"],["Ainslie et al. · GQA","https://arxiv.org/abs/2305.13245"],["Jiang et al. · Mistral 7B","https://arxiv.org/abs/2310.06825"],["DeepSeek-V2 · MLA","https://arxiv.org/abs/2405.04434"]]
+    sources:[transformer,["Shazeer - Multi-Query Attention","https://arxiv.org/abs/1911.02150"],["Ainslie et al. - GQA","https://arxiv.org/abs/2305.13245"],["Jiang et al. - Mistral 7B","https://arxiv.org/abs/2310.06825"],["DeepSeek-V2 - MLA","https://arxiv.org/abs/2405.04434"]]
   },
   {
     id:"rope",area:"math",title:"RoPE y posición relativa",
@@ -119,7 +119,7 @@ export const labs: Lab[] = [
     },
     exercise:"Suma dos a ambas posiciones. ¿Cómo cambian el producto y los vectores?",
     answer:"Los vectores rotan 60°, pero el producto se conserva porque n−m es constante.",
-    sources:[transformer,["Su et al. · RoFormer","https://arxiv.org/abs/2104.09864"]]
+    sources:[transformer,["Su et al. - RoFormer","https://arxiv.org/abs/2104.09864"]]
   },
   {
     id:"transformer",area:"architecture",title:"Transformer, normalización y feed-forward",
@@ -142,7 +142,7 @@ export const labs: Lab[] = [
     },
     exercise:"Configura ambas coordenadas en 2. Compara LayerNorm y RMSNorm.",
     answer:"LayerNorm centra ambas en cero. RMSNorm aproxima (1,1), por lo que el FFN agrega aproximadamente 1 a cada coordenada.",
-    sources:[transformer,["Ba et al. · Layer Normalization","https://arxiv.org/abs/1607.06450"],["Zhang y Sennrich · RMSNorm","https://arxiv.org/abs/1910.07467"]]
+    sources:[transformer,["Ba et al. - Layer Normalization","https://arxiv.org/abs/1607.06450"],["Zhang y Sennrich - RMSNorm","https://arxiv.org/abs/1910.07467"]]
   },
   {
     id:"moe",area:"architecture",title:"Mixture of Experts",
@@ -165,7 +165,7 @@ export const labs: Lab[] = [
     },
     exercise:"Con k=1, cambia x de 2 a −2. Identifica el experto elegido y la salida.",
     answer:"El puntaje máximo pasa del experto 0 al 2. La salida es 3(−2)=−6.",
-    sources:[["Shazeer et al. · Sparsely-Gated Mixture-of-Experts","https://arxiv.org/abs/1701.06538"]]
+    sources:[["Shazeer et al. - Sparsely-Gated Mixture-of-Experts","https://arxiv.org/abs/1701.06538"]]
   },
   {
     id:"tokens",area:"architecture",title:"Tokenización y generación autorregresiva",
@@ -189,7 +189,7 @@ export const labs: Lab[] = [
     },
     exercise:"Aumenta las fusiones de 1 a 2. ¿Cambia la longitud del prompt? ¿Se conserva el primer token generado?",
     answer:"El prompt pasa de dos tokens a uno. En esta tabla ambos prompts generan b en el primer paso, por transiciones explícitas.",
-    sources:[["Sennrich et al. · Subword Units","https://aclanthology.org/P16-1162/"],transformer]
+    sources:[["Sennrich et al. - Subword Units","https://aclanthology.org/P16-1162/"],transformer]
   },
   {
     id:"prefill",area:"inference",title:"Prefill, decode y KV cache",
@@ -210,7 +210,7 @@ export const labs: Lab[] = [
     },
     exercise:"Usa T=4 y B=4. ¿Por qué el primer decode asigna otra página?",
     answer:"La caché pasa de cuatro a cinco slots activos. Con páginas de cuatro, ⌈5/4⌉=2.",
-    sources:[["Kwon et al. · PagedAttention","https://arxiv.org/abs/2309.06180"],transformer]
+    sources:[["Kwon et al. - PagedAttention","https://arxiv.org/abs/2309.06180"],transformer]
   },
   {
     id:"quantization",area:"inference",title:"Cuantización simétrica",
@@ -235,7 +235,7 @@ export const labs: Lab[] = [
     },
     exercise:"Con 2 bits, explica por qué −1 se representa como 0 y 2 como 3.",
     answer:"La única magnitud distinta de cero es 3. −1 queda más cerca de 0 y 2 más cerca de 3.",
-    sources:[["Jacob et al. · Integer-Arithmetic-Only Inference","https://arxiv.org/abs/1712.05877"],["Frantar et al. · GPTQ","https://arxiv.org/abs/2210.17323"]]
+    sources:[["Jacob et al. - Integer-Arithmetic-Only Inference","https://arxiv.org/abs/1712.05877"],["Frantar et al. - GPTQ","https://arxiv.org/abs/2210.17323"]]
   },
   {
     id:"flash",area:"inference",title:"FlashAttention y jerarquía de memoria",
@@ -271,7 +271,7 @@ export const labs: Lab[] = [
     },
     exercise:"Prueba teselas de tamaño 1 y de tamaño 4. ¿Qué observas sobre la salida?",
     answer:"La salida coincide salvo redondeo. Cambian los estados intermedios y el número de teselas.",
-    sources:[["Dao et al. · FlashAttention","https://arxiv.org/abs/2205.14135"]]
+    sources:[["Dao et al. - FlashAttention","https://arxiv.org/abs/2205.14135"]]
   },
   {
     id:"cuda",area:"inference",title:"Fundamentos de ejecución CUDA",
@@ -292,7 +292,7 @@ export const labs: Lab[] = [
     },
     exercise:"Usa B=48 y N=96. Distingue hilos protegidos de lanes sin hilo asignado.",
     answer:"Hay 0 hilos protegidos. Cada bloque usa dos warps y deja 16 lanes sin hilo asignado, 32 en total.",
-    sources:[["NVIDIA · CUDA C++ Programming Guide","https://docs.nvidia.com/cuda/cuda-c-programming-guide/"]]
+    sources:[["NVIDIA - CUDA C++ Programming Guide","https://docs.nvidia.com/cuda/cuda-c-programming-guide/"]]
   },
   {
     id:"rag",area:"architecture",title:"RAG con recuperación verificable",
@@ -313,7 +313,7 @@ export const labs: Lab[] = [
     },
     exercise:"Configura m=1. ¿Qué documento encabeza el ranking y qué significa para el generador?",
     answer:"El documento 1 tiene vector colineal con la consulta. El ranking aumenta su prioridad de inclusión. La fidelidad del generador requiere otra evaluación.",
-    sources:[["Lewis et al. · Retrieval-Augmented Generation","https://arxiv.org/abs/2005.11401"]]
+    sources:[["Lewis et al. - Retrieval-Augmented Generation","https://arxiv.org/abs/2005.11401"]]
   },
   {
     id:"multimodal",area:"architecture",title:"Arquitecturas multimodales",
@@ -334,7 +334,7 @@ export const labs: Lab[] = [
     },
     exercise:"Mantén fijo el lado de la imagen en 64 y cambia el parche de 16 a 8. ¿Cómo cambia N?",
     answer:"Pasa de 4×4 a 8×8, cuatro veces más tokens visuales antes de cualquier pooling.",
-    sources:[["Dosovitskiy et al. · Vision Transformer","https://arxiv.org/abs/2010.11929"],["Liu et al. · Visual Instruction Tuning","https://arxiv.org/abs/2304.08485"]]
+    sources:[["Dosovitskiy et al. - Vision Transformer","https://arxiv.org/abs/2010.11929"],["Liu et al. - Visual Instruction Tuning","https://arxiv.org/abs/2304.08485"]]
   },
   {
     id:"tools",area:"architecture",title:"Agentes y contratos de herramientas",
@@ -354,7 +354,7 @@ export const labs: Lab[] = [
     },
     exercise:"Agota el presupuesto e intenta una llamada válida. ¿En qué estado se detiene?",
     answer:"La llamada se rechaza antes de la ejecución. No hay observación de herramienta y el presupuesto sigue en cero.",
-    sources:[["Yao et al. · ReAct","https://arxiv.org/abs/2210.03629"],["Schick et al. · Toolformer","https://arxiv.org/abs/2302.04761"],["JSON Schema · Validation","https://json-schema.org/draft/2020-12/json-schema-validation"]]
+    sources:[["Yao et al. - ReAct","https://arxiv.org/abs/2210.03629"],["Schick et al. - Toolformer","https://arxiv.org/abs/2302.04761"],["JSON Schema - Validation","https://json-schema.org/draft/2020-12/json-schema-validation"]]
   },
   {
     id:"evaluation",area:"research",title:"Evaluación y reproducibilidad",
@@ -376,6 +376,6 @@ export const labs: Lab[] = [
     },
     exercise:"Repite el ejemplo excluyendo los fallos del denominador. ¿Qué cantidad distinta estarías midiendo?",
     answer:"El éxito condicionado a intentos completados. Debes reportar también la fracción de intentos que llegaron a completarse y las causas de fallo.",
-    sources:[["Dror et al. · Statistical Significance Testing in NLP","https://aclanthology.org/P18-1128/"],["Reddi et al. · MLPerf Inference Benchmark","https://arxiv.org/abs/1911.02549"]]
+    sources:[["Dror et al. - Statistical Significance Testing in NLP","https://aclanthology.org/P18-1128/"],["Reddi et al. - MLPerf Inference Benchmark","https://arxiv.org/abs/1911.02549"]]
   }
 ];

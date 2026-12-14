@@ -1,0 +1,43 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+v22.16.0
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+added 25 packages in 755ms
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc1 check
+> npm run lint && npm run parity && npm run labs && npm run build
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc1 lint
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc1 parity
+> node --experimental-strip-types --no-warnings scripts/parity.ts
+
+regresión adversarial TypeScript: 18 entradas verificadas
+paridad TypeScript/Python: 103 casos OK
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc1 labs
+> node --experimental-strip-types --no-warnings scripts/labs.test.ts
+
+15 laboratorios: determinismo, ejemplos manuales e invariantes de controles OK.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc1 build
+> tsc && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 24 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.48 kB │ gzip:  0.31 kB
+dist/assets/index-Ca9qZ2IK.css    7.12 kB │ gzip:  2.33 kB
+dist/assets/index-CylTgQ5p.js   256.25 kB │ gzip: 83.14 kB
+
+✓ built in 73ms

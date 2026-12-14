@@ -1,0 +1,3 @@
+time="2026-12-08T02:35:33.630807255-05:00" level=info msg="Starting up"
+time="2026-12-08T02:35:33.633314694-05:00" level=warning msg="could not change group /workspace/scratch/21a9d7262600/docker-state/docker.sock to docker: group docker not found"
+failed to load listeners: can't create unix socket /workspace/scratch/21a9d7262600/docker-state/docker.sock: listen unix /workspace/scratch/21a9d7262600/docker-state/docker.sock: socket: operation not permitted

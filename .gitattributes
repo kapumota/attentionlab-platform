@@ -1,0 +1,4 @@
+# SafeTensors alinea cada cabecera con espacios. El archivo se preserva byte a byte.
+*.safetensors.header.json -diff
+evidence/v3/llamacpp-cpu/engine.log -whitespace
+evidence/v3/llamacpp-cpu/comparison.csv whitespace=cr-at-eol

@@ -1,0 +1,51 @@
+# Reglas del proyecto
+
+Estas reglas aplican a cualquier persona o agente que modifique el repositorio.
+
+## Pregunta central
+
+El producto responde una pregunta: ¿cabe el modelo X, con contexto T y N conversaciones simultáneas, en la GPU Y? Si no cabe, ¿cuál es el máximo de T o de N? La portada del Space es esa pregunta. Los laboratorios son material de apoyo y no deben desplazarla.
+
+## Regla de procedencia
+
+1. Ningún número llega a la interfaz o a la API sin `validation_level` (L0, L1, L2 o L3) y una fuente.
+2. Prohibido introducir proxies, heurísticas o constantes sin cita o medición. Si algo no se puede calcular ni medir, se declara en `not_modeled` y no se muestra como número.
+3. Prohibido mostrar datos aleatorios o sintéticos como si vinieran de un modelo. Un ejemplo didáctico debe poder calcularse a mano y decirlo explícitamente.
+4. Un resultado L2 que usa magnitudes reportadas por el motor como entrada (por ejemplo, las celdas de llama.cpp) solo valida lo que no tomó del motor. Dilo en la nota.
+5. Un modelo del catálogo sin `config.json` original verificado se muestra como "sin verificar" y no puede ser el modelo por defecto.
+
+## Fuentes de verdad
+
+- Cálculo: `apps/api/attentionlab_core/` (paquete `attentionlab-core`, Python puro sin dependencias). `apps/api/app/core/capacity.py` y `model_spec.py` solo reexportan por compatibilidad; no agregues lógica ahí. `apps/web/src/capacity/core.ts` es una copia verificada por `npm run parity`.
+- Catálogo: `apps/api/app/core/catalog.py`. Tras editarlo, ejecutar `PYTHONPATH=apps/api python scripts/export-model-catalog.py`.
+- Versión: `apps/api/app/version.py`. `apps/api/pyproject.toml` debe declarar la misma versión en formato PEP 440 (por ejemplo `3.0.0-rc5` se escribe `3.0.0rc5`); una prueba lo verifica.
+- Atención real: `apps/web/src/data/real-attention.json`, generado solo con `validation/attention/capture.py` sobre el checkpoint fijado. No se edita a mano.
+
+## Dependencias
+
+- Python se instala solo desde `apps/api/requirements.lock` y `requirements-dev.lock`, con `--require-hashes`. Para cambiar una versión, edita `requirements.txt` o `requirements-dev.txt` y ejecuta `make lock`.
+- Las imágenes base del Dockerfile se fijan por digest con `make pin-docker`. CI avisa si no lo están.
+- Los motores de validación están fijados en `validation/MOTORES.md` y `validation/requirements-vllm.txt`.
+
+## Superficie pública
+
+La API expone solo `/api/health`, `/api/capacity/catalog`, `/api/capacity/plan` y `/api/llm/estimate`. Una prueba lo verifica. No reintroducir módulos con datos sintéticos (RAG por hash, MLLM aleatorio, agentes con trazas fijas, simulador de atención aleatorio); se eliminaron en la 3.0.0-rc5.
+
+## Artículo
+
+Los archivos de `paper/`, `data/`, `docs/paper-revision-2026/` y los scripts de reproducción están protegidos por `scripts/verify-preservation-v3.py`. No se modifican.
+
+## Antes de entregar
+
+```bash
+PYTHONPATH=apps/api python -m pytest apps/api/tests -q
+python scripts/verify-preservation-v3.py
+npm --prefix apps/web run check
+bash scripts/validate-browser.sh
+python scripts/deploy-hf-space.py --dry-run
+bash scripts/reproduce-paper-portable.sh
+```
+
+## Despliegue
+
+El Space se actualiza solo con el workflow "Sync to Hugging Face Space". Sube una instantánea sin binarios y poda únicamente `apps/` y `models/` del Space, para que no queden archivos de versiones anteriores dentro de la imagen.

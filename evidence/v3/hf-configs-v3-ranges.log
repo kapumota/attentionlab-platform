@@ -1,0 +1,11 @@
+qwen2.5-0.5b VERIFIED_SHAPES
+llama-3.2-1b UNVERIFIED config 401
+qwen2.5-1.5b VERIFIED_SHAPES
+llama-3.2-3b UNVERIFIED config 401
+mistral-7b-v0.3 VERIFIED_SHAPES
+qwen2.5-7b VERIFIED_SHAPES
+llama-3.1-8b UNVERIFIED config 401
+qwen3-8b VERIFIED_SHAPES
+gemma-2-9b UNVERIFIED config 401
+gemma-3-12b UNVERIFIED config 401
+deepseek-v2-lite VERIFIED_SHAPES

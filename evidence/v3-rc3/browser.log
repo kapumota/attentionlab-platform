@@ -1,0 +1,30 @@
+INFO:     Started server process [277]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:7860 (Press CTRL+C to quit)
+INFO:     127.0.0.1:44744 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44760 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44772 - "GET /assets/index-DoCwUA1g.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44786 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44796 - "GET /api/capacity/catalog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44798 - "POST /api/capacity/plan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44800 - "POST /api/capacity/plan HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:44814 - "GET /docs HTTP/1.1" 200 OK
+Smoke HTTP: frontend, JS, health, catálogo, contrato y docs OK. No sustituye prueba de navegador.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc3 browser
+> node --experimental-strip-types --no-warnings scripts/browser.mjs
+
+INFO:     127.0.0.1:44828 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44828 - "GET /assets/index-DoCwUA1g.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44838 - "GET /assets/index-D8s4x2wc.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44828 - "GET /assets/RealAttentionView-CU7h7fkf.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44828 - "GET /assets/real-attention-DNM1_rja.json HTTP/1.1" 200 OK
+PASS desktop 1440×900: 4 áreas, 15 laboratorios, 33 controles, planificador, KV por capa y atención real.
+INFO:     127.0.0.1:46344 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46354 - "GET /assets/index-D8s4x2wc.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46344 - "GET /assets/index-DoCwUA1g.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46344 - "GET /assets/RealAttentionView-CU7h7fkf.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46344 - "GET /assets/real-attention-DNM1_rja.json HTTP/1.1" 200 OK
+PASS móvil Chromium emulado: 4 áreas, 15 laboratorios, 33 controles, planificador, KV por capa y atención real.

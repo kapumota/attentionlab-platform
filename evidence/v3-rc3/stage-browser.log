@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc3 browser
+> node --experimental-strip-types --no-warnings scripts/browser.mjs
+
+PASS desktop 1440×900: 4 áreas, 15 laboratorios, 33 controles, planificador, KV por capa y atención real.
+PASS móvil Chromium emulado: 4 áreas, 15 laboratorios, 33 controles, planificador, KV por capa y atención real.

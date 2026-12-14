@@ -63,3 +63,11 @@ paper/*.lot
 paper/*.fdb_latexmk
 paper/*.fls
 paper/*.synctex.gz
+
+# Salidas locales de validación y pruebas de propiedades
+.hypothesis/
+validation/results/
+
+# Artefactos locales del paquete Python
+*.egg-info/
+apps/api/build/

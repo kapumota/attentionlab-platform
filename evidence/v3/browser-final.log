@@ -1,0 +1,26 @@
+INFO:     Started server process [177]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:7860 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59198 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59214 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "GET /assets/index-CylTgQ5p.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59240 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59242 - "GET /api/capacity/catalog HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59254 - "POST /api/capacity/plan HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59266 - "POST /api/capacity/plan HTTP/1.1" 422 Unprocessable Entity
+INFO:     127.0.0.1:59274 - "GET /docs HTTP/1.1" 200 OK
+Smoke HTTP: frontend, JS, health, catálogo, contrato y docs OK. No sustituye prueba de navegador.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc1 browser
+> node --experimental-strip-types --no-warnings scripts/browser.mjs
+
+INFO:     127.0.0.1:45458 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45458 - "GET /assets/index-CylTgQ5p.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45474 - "GET /assets/index-Ca9qZ2IK.css HTTP/1.1" 200 OK
+PASS desktop 1440×900: 4 áreas, 15 laboratorios, 33 controles, planificador y KV por capa.
+INFO:     127.0.0.1:45488 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45488 - "GET /assets/index-CylTgQ5p.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45490 - "GET /assets/index-Ca9qZ2IK.css HTTP/1.1" 200 OK
+PASS móvil Chromium emulado: 4 áreas, 15 laboratorios, 33 controles, planificador y KV por capa.

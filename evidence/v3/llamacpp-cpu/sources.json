@@ -1,0 +1,16 @@
+{
+  "engine": {
+    "tag": "b7200",
+    "commit": "ab49f094d29057b2c4d2b0f1e822c9140df1b0e1",
+    "source": "https://github.com/ggml-org/llama.cpp/releases/download/b7200/llama-b7200-bin-ubuntu-x64.zip",
+    "archive_sha256": "7d89fe1f0c2e9a0e6f88dd17de5ae354933a9c961f70c9730e151187c417d6e2"
+  },
+  "model_artifact": {
+    "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "license": "apache-2.0",
+    "size_bytes": 491400032,
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+  },
+  "scope": "CPU, piloto diagnóstico, caché homogénea, KV FP16, contexto 512, una secuencia"
+}

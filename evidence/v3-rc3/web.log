@@ -1,0 +1,40 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc3 check
+> npm run lint && npm run parity && npm run labs && npm run build
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc3 lint
+> tsc --noEmit
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc3 parity
+> node --experimental-strip-types --no-warnings scripts/parity.ts
+
+regresión adversarial TypeScript: 18 entradas verificadas
+paridad TypeScript/Python: 103 casos OK
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc3 labs
+> node --experimental-strip-types --no-warnings scripts/labs.test.ts
+
+15 laboratorios: determinismo, ejemplos manuales e invariantes de controles OK.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @attentio-ai-lab/web@3.0.0-rc3 build
+> tsc && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              0.48 kB │ gzip:   0.31 kB
+dist/assets/real-attention-DNM1_rja.json   888.29 kB │ gzip: 353.87 kB
+dist/assets/index-D8s4x2wc.css               7.69 kB │ gzip:   2.45 kB
+dist/assets/RealAttentionView-CU7h7fkf.js    4.01 kB │ gzip:   1.72 kB
+dist/assets/index-DoCwUA1g.js              259.05 kB │ gzip:  84.40 kB
+
+✓ built in 107ms

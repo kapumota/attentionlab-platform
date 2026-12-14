@@ -1,0 +1,106 @@
+{
+  "started_utc": "2026-12-08T07:46:11.741830+00:00",
+  "engine": "llamacpp",
+  "model": "qwen2.5-0.5b",
+  "model_revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+  "kv_dtype": "fp16",
+  "weight_dtype": "gguf",
+  "block_size": 16,
+  "context": 512,
+  "hardware": {
+    "system": "Linux",
+    "node": "37091792aa5e",
+    "release": "6.18.64",
+    "version": "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "machine": "x86_64",
+    "processor": ""
+  },
+  "status": "pilot_complete",
+  "scope": "pilot",
+  "events": [
+    {
+      "phase": "startup",
+      "elapsed_s": 0.3182178480001312
+    },
+    {
+      "phase": "prefill_client",
+      "elapsed_s": 0.823450392000268
+    },
+    {
+      "phase": "decode_client",
+      "elapsed_s": 0.8703701310000724
+    },
+    {
+      "phase": "idle_after_request",
+      "elapsed_s": 0.9526732600002106
+    },
+    {
+      "phase": "shutdown",
+      "elapsed_s": 0.9526877010002863
+    }
+  ],
+  "prompt": "Explain in two short sentences why the sky is blue.",
+  "checkpoint": {
+    "status": "gguf_hash_verificado_revision_declarada",
+    "files": [
+      {
+        "name": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+        "size_bytes": 491400032,
+        "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+      }
+    ]
+  },
+  "engine_version": "load_backend: loaded RPC backend from /workspace/scratch/21a9d7262600/llama-bin/build/bin/libggml-rpc.so\nload_backend: loaded CPU backend from /workspace/scratch/21a9d7262600/llama-bin/build/bin/libggml-cpu-icelake.so\nversion: 7200 (ab49f094d)\nbuilt with cc (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0 for x86_64-linux-gnu",
+  "engine_binary": {
+    "name": "llama-server",
+    "size_bytes": 5529800,
+    "sha256": "945921e5ab0353a63bed79a42c27eb37dad5939c7535c399f113a44c75bbd071"
+  },
+  "command": [
+    "/workspace/scratch/21a9d7262600/attentionlab-ai/../llama-bin/build/bin/llama-server",
+    "--model",
+    "/workspace/scratch/21a9d7262600/attentionlab-ai/../qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8976",
+    "--alias",
+    "qwen2.5-0.5b",
+    "--ctx-size",
+    "512",
+    "--parallel",
+    "1",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--n-gpu-layers",
+    "0"
+  ],
+  "pid": 8,
+  "stream": {
+    "ttft_client_s": 0.04691487199988842,
+    "chunk_arrivals_s": [
+      0.04691487199988842,
+      0.05496785800005455,
+      0.06489622300023257,
+      0.07740456900000936,
+      0.09373485700007222,
+      0.10503189300015947,
+      0.11626901899990116,
+      0.12910125600001265
+    ],
+    "complete_sse": true,
+    "requested_max_tokens": 8,
+    "note": "fragmentos SSE; no equivalen a tokens"
+  },
+  "shutdown_returncode": 0,
+  "log_sha256": "1555b2553b793e531790d2c37e602ef77c14bd6d98020a7eb9cdcd5bd51abd2d",
+  "artifacts": [
+    {
+      "name": "engine.log",
+      "size_bytes": 13771,
+      "sha256": "1555b2553b793e531790d2c37e602ef77c14bd6d98020a7eb9cdcd5bd51abd2d"
+    }
+  ]
+}

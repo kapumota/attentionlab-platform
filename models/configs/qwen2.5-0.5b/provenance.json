@@ -1,0 +1,65 @@
+{
+  "id": "qwen2.5-0.5b",
+  "hf_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "retrieved_utc": "2026-12-08T07:46:36.715617+00:00",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/config.json",
+  "license": "apache-2.0",
+  "license_name": null,
+  "license_link": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/blob/main/LICENSE",
+  "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+  "bytes": 659,
+  "catalog_fields": [
+    "hidden_size",
+    "intermediate_size",
+    "max_position_embeddings",
+    "model_type",
+    "num_attention_heads",
+    "num_hidden_layers",
+    "num_key_value_heads",
+    "tie_word_embeddings",
+    "use_sliding_window",
+    "vocab_size"
+  ],
+  "differences": {},
+  "extra_fields": [
+    "architectures",
+    "attention_dropout",
+    "bos_token_id",
+    "eos_token_id",
+    "hidden_act",
+    "initializer_range",
+    "max_window_layers",
+    "rms_norm_eps",
+    "rope_theta",
+    "sliding_window",
+    "torch_dtype",
+    "transformers_version",
+    "use_cache"
+  ],
+  "derived_match": true,
+  "shards": [
+    {
+      "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/model.safetensors",
+      "file": "model.safetensors.header.json",
+      "sha256": "bd808652be103f0e4e29786b9aa8829e0f38607880486926c7246ee2de577a76",
+      "data_bytes": 988065536,
+      "remote_size_bytes": 988097824,
+      "hf_lfs_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+    }
+  ],
+  "tensors": {
+    "observed_elements": 494032768,
+    "predicted_parameters": 494032768,
+    "expected_shape_elements": 494032768,
+    "observed_tensor_count": 290,
+    "observed_bytes_by_tensor_dtype": {
+      "BF16": 988065536
+    },
+    "missing": [],
+    "extra": [],
+    "shape_differences": {},
+    "matches": true
+  },
+  "status": "VERIFIED_SHAPES"
+}

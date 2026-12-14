@@ -1,0 +1,3 @@
+git apply --reverse --check --index: PASS sobre el ZIP RC2.
+git apply --reverse --index y git apply --index: PASS.
+El parche afecta 26 archivos. GitHub main consultada: ccdb91fd2fb068beda7a714f1cca98bad36e9fda.

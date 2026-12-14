@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/dist
+**/__pycache__
+**/.pytest_cache
+**/.hypothesis
+.venv
+.env
+evidence
+paper
+docs
+data
+models/configs
+validation/results

@@ -1,0 +1,2 @@
+fecha,motor,modelo,magnitud,predicho_L0,reportado_L2,unidad,residuo_rel,estado,nota,engine_version,model_revision,log_sha256,manifest_sha256
+2026-12-08,llama.cpp,qwen2.5-0.5b,kv_bytes,6.0,6.0,MiB,0.0,ok,512 celdas reportadas; 24 capas; fp16,7200 (ab49f094d),9217f5db79a29953eb74d5343926648285ec7e67,1555b2553b793e531790d2c37e602ef77c14bd6d98020a7eb9cdcd5bd51abd2d,7a346ed544b645a78d0b152a653c9d63f6af1f8bcee963113029913b2b4a6c34

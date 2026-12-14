@@ -1,0 +1,79 @@
+{
+  "id": "mistral-7b-v0.3",
+  "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "retrieved_utc": "2026-12-08T07:46:46.281260+00:00",
+  "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+  "source": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/resolve/c170c708c41dac9275d15a8fff4eca08d52bab71/config.json",
+  "license": "apache-2.0",
+  "license_name": null,
+  "license_link": null,
+  "sha256": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+  "bytes": 601,
+  "catalog_fields": [
+    "hidden_size",
+    "intermediate_size",
+    "max_position_embeddings",
+    "model_type",
+    "num_attention_heads",
+    "num_hidden_layers",
+    "num_key_value_heads",
+    "sliding_window",
+    "tie_word_embeddings",
+    "vocab_size"
+  ],
+  "differences": {},
+  "extra_fields": [
+    "architectures",
+    "attention_dropout",
+    "bos_token_id",
+    "eos_token_id",
+    "hidden_act",
+    "initializer_range",
+    "rms_norm_eps",
+    "rope_theta",
+    "torch_dtype",
+    "transformers_version",
+    "use_cache"
+  ],
+  "derived_match": true,
+  "shards": [
+    {
+      "source": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/resolve/c170c708c41dac9275d15a8fff4eca08d52bab71/model-00001-of-00003.safetensors",
+      "file": "model-00001-of-00003.safetensors.header.json",
+      "sha256": "d4f7457e2efd1872695e4c4251fb9961405afd4f69bbb9ec6cca04e295ff9b77",
+      "data_bytes": 4949442560,
+      "remote_size_bytes": 4949453792,
+      "hf_lfs_sha256": "ce6fb6f6f4d0183f4813cbf4ece24109da629a08d4210da46f77e1d8b0bd5c19"
+    },
+    {
+      "source": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/resolve/c170c708c41dac9275d15a8fff4eca08d52bab71/model-00002-of-00003.safetensors",
+      "file": "model-00002-of-00003.safetensors.header.json",
+      "sha256": "632f84e707b572738fa69ee7c84f01642f074c02dc0360e640c36cfd8505b820",
+      "data_bytes": 4999806976,
+      "remote_size_bytes": 4999819336,
+      "hf_lfs_sha256": "8c0e72f148366b6a3709e002a98706a33d31aec8515090c856c95b2044f92ae0"
+    },
+    {
+      "source": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/resolve/c170c708c41dac9275d15a8fff4eca08d52bab71/model-00003-of-00003.safetensors",
+      "file": "model-00003-of-00003.safetensors.header.json",
+      "sha256": "aa878ea418145ee2070c70d716c2dae274c099c2ff53e47429626a47b2226ff7",
+      "data_bytes": 4546797568,
+      "remote_size_bytes": 4546807800,
+      "hf_lfs_sha256": "905dd405363e43d95779c1c1155a2dbfd36155914ae95dbd934e12e490cfb4ca"
+    }
+  ],
+  "tensors": {
+    "observed_elements": 7248023552,
+    "predicted_parameters": 7248023552,
+    "expected_shape_elements": 7248023552,
+    "observed_tensor_count": 291,
+    "observed_bytes_by_tensor_dtype": {
+      "BF16": 14496047104
+    },
+    "missing": [],
+    "extra": [],
+    "shape_differences": {},
+    "matches": true
+  },
+  "status": "VERIFIED_SHAPES"
+}

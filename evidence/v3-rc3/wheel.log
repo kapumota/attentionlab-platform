@@ -1,0 +1,12 @@
+Processing ./apps/api
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: attentionlab-core
+  Building wheel for attentionlab-core (pyproject.toml): started
+  Building wheel for attentionlab-core (pyproject.toml): finished with status 'done'
+  Created wheel for attentionlab-core: filename=attentionlab_core-3.0.0rc3-py3-none-any.whl size=11129 sha256=751dc27c407280d30e1ddf5c68ecf5fabeca13a07f34c561cb3442bc076a8f87
+  Stored in directory: /tmp/pip-ephem-wheel-cache-m9pvlpjy/wheels/d2/cf/5b/b7237c1e05c2f08fd829fe8f6e16446f7963a7ad59aabac015
+Successfully built attentionlab-core
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: /workspace/scratch/21a9d7262600/venv/bin/python -m pip install --upgrade pip

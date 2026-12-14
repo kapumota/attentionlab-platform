@@ -1,0 +1,65 @@
+{
+  "id": "qwen2.5-1.5b",
+  "hf_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "retrieved_utc": "2026-12-08T07:46:36.716921+00:00",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json",
+  "license": "apache-2.0",
+  "license_name": null,
+  "license_link": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/main/LICENSE",
+  "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+  "bytes": 660,
+  "catalog_fields": [
+    "hidden_size",
+    "intermediate_size",
+    "max_position_embeddings",
+    "model_type",
+    "num_attention_heads",
+    "num_hidden_layers",
+    "num_key_value_heads",
+    "tie_word_embeddings",
+    "use_sliding_window",
+    "vocab_size"
+  ],
+  "differences": {},
+  "extra_fields": [
+    "architectures",
+    "attention_dropout",
+    "bos_token_id",
+    "eos_token_id",
+    "hidden_act",
+    "initializer_range",
+    "max_window_layers",
+    "rms_norm_eps",
+    "rope_theta",
+    "sliding_window",
+    "torch_dtype",
+    "transformers_version",
+    "use_cache"
+  ],
+  "derived_match": true,
+  "shards": [
+    {
+      "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/model.safetensors",
+      "file": "model.safetensors.header.json",
+      "sha256": "eac4d0168b061b8290204e7b5fffebb8a9fc122137656d41bb60d24b95706948",
+      "data_bytes": 3087428608,
+      "remote_size_bytes": 3087467144,
+      "hf_lfs_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee"
+    }
+  ],
+  "tensors": {
+    "observed_elements": 1543714304,
+    "predicted_parameters": 1543714304,
+    "expected_shape_elements": 1543714304,
+    "observed_tensor_count": 338,
+    "observed_bytes_by_tensor_dtype": {
+      "BF16": 3087428608
+    },
+    "missing": [],
+    "extra": [],
+    "shape_differences": {},
+    "matches": true
+  },
+  "status": "VERIFIED_SHAPES"
+}

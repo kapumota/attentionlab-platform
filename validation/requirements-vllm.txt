@@ -1,0 +1,4 @@
+# Motor para la campaña L2/L3 en GPU. El adaptador de validation/engines/vllm_worker.py
+# depende de la API interna de esta versión exacta.
+vllm==0.11.2
+-r requirements-nvml.txt

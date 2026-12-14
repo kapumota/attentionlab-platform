@@ -1,0 +1,10 @@
+PASS 42 archivos preservados; 36 hashes históricos validados.
+Generadas 71 configuraciones en /tmp/attentionlab-paper.jM5J7ryZ
+Verificando artefactos canónicos
+Artefactos canónicos: PASS
+Verificando artefactos reproducidos
+Estructura, conteos, manifest y hashes: PASS
+Comparando reproducción con baseline canónico
+Equivalencia byte a byte: PASS
+A3.9 independent verification: PASS
+Artefactos verificados en /tmp/attentionlab-paper.jM5J7ryZ

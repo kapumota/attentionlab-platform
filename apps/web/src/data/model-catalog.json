@@ -1,0 +1,406 @@
+{
+  "generated_by": "scripts/export-model-catalog.py",
+  "models": [
+    {
+      "id": "qwen2.5-0.5b",
+      "label": "Qwen2.5 0.5B",
+      "hf_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "published_params_billion": 0.49,
+      "config": {
+        "model_type": "qwen2",
+        "num_hidden_layers": 24,
+        "hidden_size": 896,
+        "intermediate_size": 4864,
+        "num_attention_heads": 14,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936,
+        "tie_word_embeddings": true,
+        "use_sliding_window": false,
+        "max_position_embeddings": 32768
+      },
+      "provenance": {
+        "status": "VERIFIED_SHAPES",
+        "source": "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/resolve/7ae557604adf67be50417f59c2c2f167def9a775/config.json",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "license": "apache-2.0",
+        "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "http_status": null
+      }
+    },
+    {
+      "id": "llama-3.2-1b",
+      "label": "Llama 3.2 1B",
+      "hf_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "published_params_billion": 1.24,
+      "config": {
+        "model_type": "llama",
+        "num_hidden_layers": 16,
+        "hidden_size": 2048,
+        "intermediate_size": 8192,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 64,
+        "vocab_size": 128256,
+        "tie_word_embeddings": true,
+        "max_position_embeddings": 131072
+      },
+      "provenance": {
+        "status": "UNVERIFIED",
+        "source": "https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/9213176726f574b556790deb65791e0c5aa438b6/config.json",
+        "revision": "9213176726f574b556790deb65791e0c5aa438b6",
+        "license": "llama3.2",
+        "sha256": null,
+        "http_status": 401
+      }
+    },
+    {
+      "id": "qwen2.5-1.5b",
+      "label": "Qwen2.5 1.5B",
+      "hf_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "published_params_billion": 1.54,
+      "config": {
+        "model_type": "qwen2",
+        "num_hidden_layers": 28,
+        "hidden_size": 1536,
+        "intermediate_size": 8960,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 2,
+        "vocab_size": 151936,
+        "tie_word_embeddings": true,
+        "use_sliding_window": false,
+        "max_position_embeddings": 32768
+      },
+      "provenance": {
+        "status": "VERIFIED_SHAPES",
+        "source": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "license": "apache-2.0",
+        "sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+        "http_status": null
+      }
+    },
+    {
+      "id": "llama-3.2-3b",
+      "label": "Llama 3.2 3B",
+      "hf_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "published_params_billion": 3.21,
+      "config": {
+        "model_type": "llama",
+        "num_hidden_layers": 28,
+        "hidden_size": 3072,
+        "intermediate_size": 8192,
+        "num_attention_heads": 24,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "vocab_size": 128256,
+        "tie_word_embeddings": true,
+        "max_position_embeddings": 131072
+      },
+      "provenance": {
+        "status": "UNVERIFIED",
+        "source": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/0cb88a4f764b7a12671c53f0838cd831a0843b95/config.json",
+        "revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+        "license": "llama3.2",
+        "sha256": null,
+        "http_status": 401
+      }
+    },
+    {
+      "id": "mistral-7b-v0.3",
+      "label": "Mistral 7B v0.3",
+      "hf_id": "mistralai/Mistral-7B-Instruct-v0.3",
+      "published_params_billion": 7.25,
+      "config": {
+        "model_type": "mistral",
+        "num_hidden_layers": 32,
+        "hidden_size": 4096,
+        "intermediate_size": 14336,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "vocab_size": 32768,
+        "tie_word_embeddings": false,
+        "sliding_window": null,
+        "max_position_embeddings": 32768
+      },
+      "provenance": {
+        "status": "VERIFIED_SHAPES",
+        "source": "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/resolve/c170c708c41dac9275d15a8fff4eca08d52bab71/config.json",
+        "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+        "license": "apache-2.0",
+        "sha256": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+        "http_status": null
+      }
+    },
+    {
+      "id": "qwen2.5-7b",
+      "label": "Qwen2.5 7B",
+      "hf_id": "Qwen/Qwen2.5-7B-Instruct",
+      "published_params_billion": 7.61,
+      "config": {
+        "model_type": "qwen2",
+        "num_hidden_layers": 28,
+        "hidden_size": 3584,
+        "intermediate_size": 18944,
+        "num_attention_heads": 28,
+        "num_key_value_heads": 4,
+        "vocab_size": 152064,
+        "tie_word_embeddings": false,
+        "sliding_window": 131072,
+        "use_sliding_window": false,
+        "max_window_layers": 28,
+        "max_position_embeddings": 32768
+      },
+      "provenance": {
+        "status": "VERIFIED_SHAPES",
+        "source": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/resolve/a09a35458c702b33eeacc393d103063234e8bc28/config.json",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+        "license": "apache-2.0",
+        "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+        "http_status": null
+      }
+    },
+    {
+      "id": "llama-3.1-8b",
+      "label": "Llama 3.1 8B",
+      "hf_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "published_params_billion": 8.03,
+      "config": {
+        "model_type": "llama",
+        "num_hidden_layers": 32,
+        "hidden_size": 4096,
+        "intermediate_size": 14336,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "vocab_size": 128256,
+        "tie_word_embeddings": false,
+        "max_position_embeddings": 131072
+      },
+      "provenance": {
+        "status": "UNVERIFIED",
+        "source": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/resolve/0e9e39f249a16976918f6564b8830bc894c89659/config.json",
+        "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "license": "llama3.1",
+        "sha256": null,
+        "http_status": 401
+      }
+    },
+    {
+      "id": "qwen3-8b",
+      "label": "Qwen3 8B",
+      "hf_id": "Qwen/Qwen3-8B",
+      "published_params_billion": 8.19,
+      "config": {
+        "model_type": "qwen3",
+        "num_hidden_layers": 36,
+        "hidden_size": 4096,
+        "intermediate_size": 12288,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "vocab_size": 151936,
+        "tie_word_embeddings": false,
+        "sliding_window": null,
+        "use_sliding_window": false,
+        "max_position_embeddings": 40960
+      },
+      "provenance": {
+        "status": "VERIFIED_SHAPES",
+        "source": "https://huggingface.co/Qwen/Qwen3-8B/resolve/b968826d9c46dd6066d109eabc6255188de91218/config.json",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "license": "apache-2.0",
+        "sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "http_status": null
+      }
+    },
+    {
+      "id": "gemma-2-9b",
+      "label": "Gemma 2 9B",
+      "hf_id": "google/gemma-2-9b-it",
+      "published_params_billion": 9.24,
+      "config": {
+        "model_type": "gemma2",
+        "num_hidden_layers": 42,
+        "hidden_size": 3584,
+        "intermediate_size": 14336,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 8,
+        "head_dim": 256,
+        "vocab_size": 256000,
+        "tie_word_embeddings": true,
+        "sliding_window": 4096,
+        "max_position_embeddings": 8192
+      },
+      "provenance": {
+        "status": "UNVERIFIED",
+        "source": "https://huggingface.co/google/gemma-2-9b-it/resolve/11c9b309abf73637e4b6f9a3fa1e92e615547819/config.json",
+        "revision": "11c9b309abf73637e4b6f9a3fa1e92e615547819",
+        "license": "gemma",
+        "sha256": null,
+        "http_status": 401
+      }
+    },
+    {
+      "id": "gemma-3-12b",
+      "label": "Gemma 3 12B (texto)",
+      "hf_id": "google/gemma-3-12b-it",
+      "published_params_billion": null,
+      "config": {
+        "model_type": "gemma3",
+        "num_hidden_layers": 48,
+        "hidden_size": 3840,
+        "intermediate_size": 15360,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 8,
+        "head_dim": 256,
+        "vocab_size": 262208,
+        "tie_word_embeddings": true,
+        "sliding_window": 1024,
+        "sliding_window_pattern": 6,
+        "max_position_embeddings": 131072
+      },
+      "provenance": {
+        "status": "UNVERIFIED",
+        "source": "https://huggingface.co/google/gemma-3-12b-it/resolve/96b6f1eccf38110c56df3a15bffe176da04bfd80/config.json",
+        "revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+        "license": "gemma",
+        "sha256": null,
+        "http_status": 401
+      }
+    },
+    {
+      "id": "deepseek-v2-lite",
+      "label": "DeepSeek-V2-Lite 16B (MoE, MLA)",
+      "hf_id": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+      "published_params_billion": 15.7,
+      "config": {
+        "model_type": "deepseek_v2",
+        "num_hidden_layers": 27,
+        "hidden_size": 2048,
+        "intermediate_size": 10944,
+        "moe_intermediate_size": 1408,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 16,
+        "kv_lora_rank": 512,
+        "q_lora_rank": null,
+        "qk_rope_head_dim": 64,
+        "qk_nope_head_dim": 128,
+        "v_head_dim": 128,
+        "n_routed_experts": 64,
+        "n_shared_experts": 2,
+        "first_k_dense_replace": 1,
+        "moe_layer_freq": 1,
+        "vocab_size": 102400,
+        "tie_word_embeddings": false,
+        "max_position_embeddings": 163840
+      },
+      "provenance": {
+        "status": "VERIFIED_SHAPES",
+        "source": "https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite-Chat/resolve/85864749cd611b4353ce1decdb286193298f64c7/config.json",
+        "revision": "85864749cd611b4353ce1decdb286193298f64c7",
+        "license": "other",
+        "sha256": "f346286b0f1c8b044252fd54cb4fa78b9fab6472a6e8bebb9edfe03d414ea03d",
+        "http_status": null
+      }
+    }
+  ],
+  "gpus": [
+    {
+      "id": "rtx-4060-ti-16",
+      "label": "RTX 4060 Ti 16 GB",
+      "vram_gib": 16
+    },
+    {
+      "id": "rtx-4080-super",
+      "label": "RTX 4080 SUPER 16 GB",
+      "vram_gib": 16
+    },
+    {
+      "id": "rtx-3090",
+      "label": "RTX 3090 24 GB",
+      "vram_gib": 24
+    },
+    {
+      "id": "rtx-4090",
+      "label": "RTX 4090 24 GB",
+      "vram_gib": 24
+    },
+    {
+      "id": "l4",
+      "label": "NVIDIA L4 24 GB",
+      "vram_gib": 24
+    },
+    {
+      "id": "a100-40",
+      "label": "A100 40 GB",
+      "vram_gib": 40
+    },
+    {
+      "id": "l40s",
+      "label": "L40S 48 GB",
+      "vram_gib": 48
+    },
+    {
+      "id": "a100-80",
+      "label": "A100 80 GB",
+      "vram_gib": 80
+    },
+    {
+      "id": "h100-80",
+      "label": "H100 80 GB",
+      "vram_gib": 80
+    }
+  ],
+  "weight_dtype_bytes": {
+    "fp32": [
+      4,
+      1
+    ],
+    "bf16": [
+      2,
+      1
+    ],
+    "fp16": [
+      2,
+      1
+    ],
+    "fp8": [
+      1,
+      1
+    ],
+    "int8": [
+      1,
+      1
+    ],
+    "int4_g128": [
+      133,
+      256
+    ]
+  },
+  "kv_dtype_bytes": {
+    "fp32": [
+      4,
+      1
+    ],
+    "fp16": [
+      2,
+      1
+    ],
+    "bf16": [
+      2,
+      1
+    ],
+    "fp8": [
+      1,
+      1
+    ],
+    "q8_0": [
+      17,
+      16
+    ],
+    "q4_0": [
+      9,
+      16
+    ]
+  }
+}

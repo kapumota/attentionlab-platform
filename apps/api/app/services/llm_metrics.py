@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import math
-
 from app.schemas import LLMEstimateRequest, LLMEstimateResponse
 
 _BYTES_BY_PRECISION = {
@@ -22,14 +20,17 @@ def estimate_llm_costs(req: LLMEstimateRequest) -> LLMEstimateResponse:
     kv_gqa_gb = kv_mha_gb * (safe_kv_heads / safe_heads)
     kv_mla_gb = req.num_layers * req.context_length * 2 * req.mla_rank * bytes_per_value * req.batch_size / 1e9
     relations = (req.context_length * req.context_length) / 1e6
-    perplexity_proxy = 8 + math.log2(max(2, req.context_length / 1024)) * 0.35 + (0.15 if safe_kv_heads < safe_heads else 0)
-    tokens_per_second_proxy = max(1, round(1800 / math.sqrt(req.context_length / 1024) * (safe_kv_heads / safe_heads + 0.35)))
 
     notes = [
-        "Estimación didáctica, no benchmark real de GPU.",
+        "Almacenamiento lógico de KV cache en GB decimales (Ecuaciones 1 a 5 del artículo); no es memoria pico de GPU.",
+        "Para un modelo real con pesos, ventanas por capa y MLA exacto use /api/capacity/plan.",
         "GQA reduce KV cache compartiendo claves/valores entre query heads.",
         "Los campos mla_* representan un proxy latente idealizado de rango r y no una implementación exacta de MLA.",
     ]
+    if req.kv_heads > req.query_heads:
+        notes.append(f"kv_heads={req.kv_heads} excede query_heads={req.query_heads}; se normalizó a {safe_kv_heads}.")
+    elif safe_heads % safe_kv_heads != 0:
+        notes.append("query_heads no es múltiplo de kv_heads; ningún modelo real usa esa agrupación.")
     if req.rope:
         notes.append("RoPE activado como codificación posicional conceptual.")
 
@@ -40,7 +41,5 @@ def estimate_llm_costs(req: LLMEstimateRequest) -> LLMEstimateResponse:
         gqa_vs_mha_ratio=round(kv_gqa_gb / max(kv_mha_gb, 1e-9), 6),
         mla_vs_gqa_ratio=round(kv_mla_gb / max(kv_gqa_gb, 1e-9), 6),
         long_context_relations_millions=round(relations, 3),
-        perplexity_proxy=round(perplexity_proxy, 3),
-        tokens_per_second_proxy=tokens_per_second_proxy,
         notes=notes,
     )

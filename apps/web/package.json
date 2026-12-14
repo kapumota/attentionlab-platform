@@ -1,6 +1,6 @@
 {
-  "name": "@attentio-ai-lab/web",
-  "version": "1.2.0",
+  "name": "@attention-ai-lab/web",
+  "version": "3.0.0-rc6",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,19 +8,24 @@
     "build": "tsc && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "lint": "tsc --noEmit",
-    "check": "npm run lint && npm run build"
+    "check": "npm run lint && npm run parity && npm run labs && npm run attention && npm run build",
+    "parity": "node --experimental-strip-types --no-warnings scripts/parity.ts",
+    "labs": "node --experimental-strip-types --no-warnings scripts/labs.test.ts",
+    "browser": "node --experimental-strip-types --no-warnings scripts/browser.mjs",
+    "attention": "node --experimental-strip-types --no-warnings scripts/attention.test.ts"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "6.0.2",
     "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "typescript": "6.0.3",
-    "vite": "8.0.13"
+    "react-dom": "19.2.6"
   },
   "devDependencies": {
     "@types/react": "19.2.14",
-    "@types/react-dom": "19.2.3"
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.2",
+    "playwright": "1.57.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.1"
   },
-  "description": "Attention AI Lab v1.2.0: interfaz educativa para atención, KV Cache, learning paths y depuración de agentes.",
+  "description": "Laboratorios de IA y planificación analítica de inferencia",
   "license": "MIT"
 }

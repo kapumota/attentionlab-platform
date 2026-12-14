@@ -1,12 +1,16 @@
 name: CI
 
 on:
+  workflow_call:
   push:
     branches:
       - main
   pull_request:
     branches:
       - main
+
+permissions:
+  contents: read
 
 jobs:
   docs:
@@ -19,20 +23,11 @@ jobs:
       - name: Validar whitespace
         run: git diff --check
 
-      - name: Validar formato documental
+      - name: Verificar configuración Docker Space
         run: |
-          if grep -RIn \
-            --exclude-dir=node_modules \
-            --exclude-dir=.venv \
-            --exclude-dir=.atencion \
-            --exclude-dir=.git \
-            --exclude-dir=dist \
-            --exclude-dir=__pycache__ \
-            "====\|—\|–" \
-            README.md docs packages/shared-contracts/openapi-notes.md; then
-            echo "Documentación con separadores o guiones no permitidos."
-            exit 1
-          fi
+          grep -qx 'sdk: docker' README.md
+          grep -qx 'app_port: 7860' README.md
+          python scripts/verify-preservation-v3.py
 
   backend:
     name: Backend
@@ -48,16 +43,26 @@ jobs:
 
       - name: Instalar dependencias backend
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r apps/api/requirements.txt
-          python -m pip install -r apps/api/requirements-dev.txt
+          python -m pip install --require-hashes --no-deps -r apps/api/requirements-dev.lock
+          python -m pip check
 
       - name: Ejecutar pruebas backend
         run: PYTHONPATH=apps/api python -m pytest apps/api/tests -q
+      - name: Reproducir y verificar los datos del artículo
+        run: bash scripts/reproduce-paper-portable.sh
+      - name: Construir attentionlab-core
+        run: bash scripts/validate-wheel.sh "${RUNNER_TEMP}/wheels"
+      - name: Auditar dependencias Python
+        run: |
+          python -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/pip" install --require-hashes -r apps/api/requirements-audit.lock
+          for lock in apps/api/requirements*.lock; do
+            "$RUNNER_TEMP/audit/bin/pip-audit" --disable-pip --no-deps -r "$lock"
+          done
 
   frontend:
     name: Frontend
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -65,7 +70,7 @@ jobs:
       - name: Preparar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
           cache-dependency-path: apps/web/package-lock.json
 
@@ -73,15 +78,34 @@ jobs:
         run: npm --prefix apps/web ci --include=dev
 
       - name: Validar frontend
-        run: npm --prefix apps/web run check
+        run: |
+          npm --prefix apps/web audit
+          npm --prefix apps/web run check
+      - name: Preparar Python y Chromium
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install --require-hashes --no-deps -r apps/api/requirements.lock
+          cd apps/web
+          npx playwright install --with-deps chromium
+      - name: Smoke HTTP y navegación escritorio/móvil
+        run: bash scripts/validate-browser.sh
 
-  hf-space:
-    name: Hugging Face Space
+  docker-smoke:
+    name: Docker Space local smoke
     runs-on: ubuntu-latest
-    if: ${{ vars.HF_SPACE_URL != '' }}
     steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
-
-      - name: Validar Space público
-        run: HF_SPACE_URL="${{ vars.HF_SPACE_URL }}" bash scripts/validate-hf-space.sh
+      - uses: actions/checkout@v4
+      - name: Imágenes base fijadas por digest
+        run: |
+          if grep -E '^FROM ' Dockerfile | grep -vq '@sha256:'; then
+            echo "::error::Dockerfile usa imágenes base sin digest. Ejecuta scripts/pin-docker-bases.sh y confirma el cambio."
+            exit 1
+          fi
+      - name: Build and validate the deployment snapshot
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.sha }}
+        run: |
+          python scripts/deploy-hf-space.py --stage-dir "$RUNNER_TEMP/attentionlab-space"
+          bash scripts/validate-docker.sh "$RUNNER_TEMP/attentionlab-space"

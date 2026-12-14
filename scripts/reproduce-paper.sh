@@ -14,8 +14,7 @@ printf 'Python: %s\n' "$("$PYTHON_BIN" --version 2>&1)"
 printf 'Directorio de salida: %s\n' "$OUTPUT_DIR"
 
 printf '\nPreparando directorio de salida\n'
-rm -rf "$OUTPUT_DIR"
-mkdir -p "$OUTPUT_DIR"
+mkdir -- "$OUTPUT_DIR"
 
 printf '\nRegenerando configuraciones experimentales\n'
 PYTHONPATH=apps/api "$PYTHON_BIN" \

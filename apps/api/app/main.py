@@ -3,41 +3,60 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.routers import agent_debugger, agents, architecture, attention, experiments, health, learning, llm, mllm, models, rag, real_models
+from app.core.http_limits import RequestBodyLimit
+from app.routers import capacity, health, llm
+from app.version import APP_VERSION
 
-APP_VERSION = "1.1.0-dev"
+ROUTERS = [health.router, capacity.router, llm.router]
 
-app = FastAPI(
-    title="API de Attentio AI Lab",
-    version=APP_VERSION,
-    description="Backend FastAPI para atención, métricas LLM, modelos pequeños reales, RAG visual, MLLM y depuración de agentes.",
-)
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+def create_app() -> FastAPI:
+    application = FastAPI(
+        title="Attention AI Lab API",
+        version=APP_VERSION,
+        description=(
+            "Planificador de capacidad de inferencia (pesos y KV cache frente a VRAM) y estimador lógico del artículo."
+        ),
+    )
+    @application.exception_handler(RequestValidationError)
+    async def validation_error(_request: Request, error: RequestValidationError) -> JSONResponse:
+        # Excluir el valor original: puede contener NaN, Infinity o un cuerpo enorme.
+        detail = [{key: item[key] for key in ("loc", "msg", "type")} for item in error.errors()]
+        return JSONResponse(status_code=422, content={"detail": detail})
 
-for router in [health.router, attention.router, architecture.router, llm.router, learning.router, mllm.router, agents.router, agent_debugger.router, rag.router, experiments.router, models.router, real_models.router]:
-    app.include_router(router, prefix="/api")
+    application.add_middleware(RequestBodyLimit)
+    application.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_credentials=False,
+        allow_methods=["GET", "POST"],
+        allow_headers=["*"],
+    )
 
-static_dir = Path(os.getenv("ATTENTIONLAB_STATIC_DIR", "static"))
-if static_dir.exists():
-    app.mount("/", StaticFiles(directory=static_dir, html=True), name="web")
-else:
-    @app.get("/")
-    def root() -> dict[str, str]:
-        return {
-            "name": "Attentio AI Lab",
-            "version": APP_VERSION,
-            "message": "API activa. Compila el frontend para servir la app estática.",
-            "docs": "/docs",
-            "health": "/api/health",
-        }
+    for router in ROUTERS:
+        application.include_router(router, prefix="/api")
+
+    static_dir = Path(os.getenv("ATTENTIONLAB_STATIC_DIR", "static"))
+    if (static_dir / "index.html").is_file():
+        application.mount("/", StaticFiles(directory=static_dir, html=True), name="web")
+    else:
+        @application.get("/")
+        def root() -> dict[str, str]:
+            return {
+                "name": "Attention AI Lab",
+                "version": APP_VERSION,
+                "message": "API activa. Compila el frontend para servir la app estática.",
+                "docs": "/docs",
+                "health": "/api/health",
+            }
+
+    return application
+
+
+app = create_app()

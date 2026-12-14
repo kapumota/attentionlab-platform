@@ -119,4 +119,4 @@ def test_one_million_token_scenario_is_finite_and_didactic() -> None:
     assert swa_cache_gb > 0
     assert result.kv_cache_mla_gb > 0
     assert result.long_context_relations_millions > 0
-    assert any("didáctica" in note or "benchmark real" in note for note in result.notes)
+    assert any("no es memoria pico" in note for note in result.notes)

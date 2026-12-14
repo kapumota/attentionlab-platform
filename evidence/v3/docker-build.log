@@ -1,0 +1,5 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+permission denied while trying to connect to the Docker daemon socket at unix:///workspace/scratch/21a9d7262600/attentionlab-ai/../docker-state/docker.sock: Post "http://%2Fworkspace%2Fscratch%2F21a9d7262600%2Fattentionlab-ai%2F..%2Fdocker-state%2Fdocker.sock/v1.51/build?dockerfile=Dockerfile&t=attentionlab-ai%3A3.0.0-rc1&version=1": dial unix /workspace/scratch/21a9d7262600/attentionlab-ai/../docker-state/docker.sock: socket: operation not permitted

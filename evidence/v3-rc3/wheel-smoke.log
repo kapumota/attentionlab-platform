@@ -1,0 +1,8 @@
+Processing /workspace/scratch/21a9d7262600/wheel/attentionlab_core-3.0.0rc3-py3-none-any.whl
+Installing collected packages: attentionlab-core
+  Attempting uninstall: attentionlab-core
+    Found existing installation: attentionlab-core 3.0.0rc3
+    Uninstalling attentionlab-core-3.0.0rc3:
+      Successfully uninstalled attentionlab-core-3.0.0rc3
+Successfully installed attentionlab-core-3.0.0rc3
+Wheel aislada: cálculo OK, licencia incluida, sin FastAPI y sin dependencias declaradas.

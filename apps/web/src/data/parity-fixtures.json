@@ -1,0 +1,2680 @@
+[
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1807024,
+   "weights_gib": 0.9202,
+   "kv_gib": 0.0469,
+   "free_gib": 20.6329,
+   "kv_bytes_per_token": 12288.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 441,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 2298336,
+   "weights_gib": 0.4268,
+   "kv_gib": 0.0249,
+   "free_gib": 13.9483,
+   "kv_bytes_per_token": 6528.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 561,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 12480320,
+   "weights_gib": 0.587,
+   "kv_gib": 0.0234,
+   "free_gib": 71.3896,
+   "kv_bytes_per_token": 6144.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 3046,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 451744,
+   "weights_gib": 0.9202,
+   "kv_gib": 1.5,
+   "free_gib": 19.1798,
+   "kv_bytes_per_token": 12288.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 55,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 574576,
+   "weights_gib": 0.4268,
+   "kv_gib": 0.7969,
+   "free_gib": 13.1763,
+   "kv_bytes_per_token": 6528.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 70,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 3120080,
+   "weights_gib": 0.587,
+   "kv_gib": 0.75,
+   "free_gib": 70.663,
+   "kv_bytes_per_token": 6144.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 380,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 1807024,
+   "weights_gib": 0.9202,
+   "kv_gib": 1.5,
+   "free_gib": 19.1798,
+   "kv_bytes_per_token": 12288.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 2298336,
+   "weights_gib": 0.4268,
+   "kv_gib": 0.7969,
+   "free_gib": 13.1763,
+   "kv_bytes_per_token": 6528.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 12480320,
+   "weights_gib": 0.587,
+   "kv_gib": 0.75,
+   "free_gib": 70.663,
+   "kv_bytes_per_token": 6144.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "llama-3.2-1b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 632352,
+   "weights_gib": 2.3019,
+   "kv_gib": 0.125,
+   "free_gib": 19.1731,
+   "kv_bytes_per_token": 32768.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 154,
+   "total_params_billion": 1.2358
+  }
+ },
+ {
+  "model_id": "llama-3.2-1b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 828976,
+   "weights_gib": 0.9602,
+   "kv_gib": 0.0664,
+   "free_gib": 13.3734,
+   "kv_bytes_per_token": 17408.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 202,
+   "total_params_billion": 1.2358
+  }
+ },
+ {
+  "model_id": "llama-3.2-1b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 4627120,
+   "weights_gib": 1.3956,
+   "kv_gib": 0.0625,
+   "free_gib": 70.5419,
+   "kv_bytes_per_token": 16384.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 1129,
+   "total_params_billion": 1.2358
+  }
+ },
+ {
+  "model_id": "llama-3.2-1b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 158080,
+   "weights_gib": 2.3019,
+   "kv_gib": 4.0,
+   "free_gib": 15.2981,
+   "kv_bytes_per_token": 32768.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 19,
+   "total_params_billion": 1.2358
+  }
+ },
+ {
+  "model_id": "llama-3.2-1b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 207232,
+   "weights_gib": 0.9602,
+   "kv_gib": 2.125,
+   "free_gib": 11.3148,
+   "kv_bytes_per_token": 17408.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 25,
+   "total_params_billion": 1.2358
+  }
+ },
+ {
+  "model_id": "llama-3.2-1b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1156768,
+   "weights_gib": 1.3956,
+   "kv_gib": 2.0,
+   "free_gib": 68.6044,
+   "kv_bytes_per_token": 16384.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 141,
+   "total_params_billion": 1.2358
+  }
+ },
+ {
+  "model_id": "llama-3.2-1b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 632352,
+   "weights_gib": 2.3019,
+   "kv_gib": 4.0,
+   "free_gib": 15.2981,
+   "kv_bytes_per_token": 32768.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 4,
+   "total_params_billion": 1.2358
+  }
+ },
+ {
+  "model_id": "llama-3.2-1b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 828976,
+   "weights_gib": 0.9602,
+   "kv_gib": 2.125,
+   "free_gib": 11.3148,
+   "kv_bytes_per_token": 17408.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 6,
+   "total_params_billion": 1.2358
+  }
+ },
+ {
+  "model_id": "llama-3.2-1b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 4627120,
+   "weights_gib": 1.3956,
+   "kv_gib": 2.0,
+   "free_gib": 68.6044,
+   "kv_bytes_per_token": 16384.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 35,
+   "total_params_billion": 1.2358
+  }
+ },
+ {
+  "model_id": "qwen2.5-1.5b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 701216,
+   "weights_gib": 2.8754,
+   "kv_gib": 0.1094,
+   "free_gib": 18.6152,
+   "kv_bytes_per_token": 28672.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 171,
+   "total_params_billion": 1.5437
+  }
+ },
+ {
+  "model_id": "qwen2.5-1.5b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 939728,
+   "weights_gib": 1.0689,
+   "kv_gib": 0.0581,
+   "free_gib": 13.273,
+   "kv_bytes_per_token": 15232.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 229,
+   "total_params_billion": 1.5437
+  }
+ },
+ {
+  "model_id": "qwen2.5-1.5b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 5268704,
+   "weights_gib": 1.6552,
+   "kv_gib": 0.0547,
+   "free_gib": 70.2901,
+   "kv_bytes_per_token": 14336.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 1286,
+   "total_params_billion": 1.5437
+  }
+ },
+ {
+  "model_id": "qwen2.5-1.5b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 175296,
+   "weights_gib": 2.8754,
+   "kv_gib": 3.5,
+   "free_gib": 15.2246,
+   "kv_bytes_per_token": 28672.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 21,
+   "total_params_billion": 1.5437
+  }
+ },
+ {
+  "model_id": "qwen2.5-1.5b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 234928,
+   "weights_gib": 1.0689,
+   "kv_gib": 1.8594,
+   "free_gib": 11.4717,
+   "kv_bytes_per_token": 15232.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 28,
+   "total_params_billion": 1.5437
+  }
+ },
+ {
+  "model_id": "qwen2.5-1.5b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1317168,
+   "weights_gib": 1.6552,
+   "kv_gib": 1.75,
+   "free_gib": 68.5948,
+   "kv_bytes_per_token": 14336.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 160,
+   "total_params_billion": 1.5437
+  }
+ },
+ {
+  "model_id": "qwen2.5-1.5b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 701216,
+   "weights_gib": 2.8754,
+   "kv_gib": 3.5,
+   "free_gib": 15.2246,
+   "kv_bytes_per_token": 28672.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 1.5437
+  }
+ },
+ {
+  "model_id": "qwen2.5-1.5b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 939728,
+   "weights_gib": 1.0689,
+   "kv_gib": 1.8594,
+   "free_gib": 11.4717,
+   "kv_bytes_per_token": 15232.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 1.5437
+  }
+ },
+ {
+  "model_id": "qwen2.5-1.5b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 5268704,
+   "weights_gib": 1.6552,
+   "kv_gib": 1.75,
+   "free_gib": 68.5948,
+   "kv_bytes_per_token": 14336.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 1.5437
+  }
+ },
+ {
+  "model_id": "llama-3.2-3b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 146192,
+   "weights_gib": 5.9842,
+   "kv_gib": 0.4375,
+   "free_gib": 15.1783,
+   "kv_bytes_per_token": 114688.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 35,
+   "total_params_billion": 3.2127
+  }
+ },
+ {
+  "model_id": "llama-3.2-3b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 216800,
+   "weights_gib": 2.098,
+   "kv_gib": 0.2324,
+   "free_gib": 12.0696,
+   "kv_bytes_per_token": 60928.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 52,
+   "total_params_billion": 3.2127
+  }
+ },
+ {
+  "model_id": "llama-3.2-3b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1285264,
+   "weights_gib": 3.3592,
+   "kv_gib": 0.2188,
+   "free_gib": 68.422,
+   "kv_bytes_per_token": 57344.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 313,
+   "total_params_billion": 3.2127
+  }
+ },
+ {
+  "model_id": "llama-3.2-3b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 36544,
+   "weights_gib": 5.9842,
+   "kv_gib": 14.0,
+   "free_gib": 1.6158,
+   "kv_bytes_per_token": 114688.0,
+   "max_context_at_concurrency": 36544,
+   "max_concurrency_at_context": 4,
+   "total_params_billion": 3.2127
+  }
+ },
+ {
+  "model_id": "llama-3.2-3b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 54192,
+   "weights_gib": 2.098,
+   "kv_gib": 7.4375,
+   "free_gib": 4.8645,
+   "kv_bytes_per_token": 60928.0,
+   "max_context_at_concurrency": 54192,
+   "max_concurrency_at_context": 6,
+   "total_params_billion": 3.2127
+  }
+ },
+ {
+  "model_id": "llama-3.2-3b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 321312,
+   "weights_gib": 3.3592,
+   "kv_gib": 7.0,
+   "free_gib": 61.6408,
+   "kv_bytes_per_token": 57344.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 39,
+   "total_params_billion": 3.2127
+  }
+ },
+ {
+  "model_id": "llama-3.2-3b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 146192,
+   "weights_gib": 5.9842,
+   "kv_gib": 14.0,
+   "free_gib": 1.6158,
+   "kv_bytes_per_token": 114688.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 1,
+   "total_params_billion": 3.2127
+  }
+ },
+ {
+  "model_id": "llama-3.2-3b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 216800,
+   "weights_gib": 2.098,
+   "kv_gib": 7.4375,
+   "free_gib": 4.8645,
+   "kv_bytes_per_token": 60928.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 1,
+   "total_params_billion": 3.2127
+  }
+ },
+ {
+  "model_id": "llama-3.2-3b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1285264,
+   "weights_gib": 3.3592,
+   "kv_gib": 7.0,
+   "free_gib": 61.6408,
+   "kv_bytes_per_token": 57344.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 9,
+   "total_params_billion": 3.2127
+  }
+ },
+ {
+  "model_id": "mistral-7b-v0.3",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 66336,
+   "weights_gib": 13.5005,
+   "kv_gib": 0.5,
+   "free_gib": 7.5995,
+   "kv_bytes_per_token": 131072.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 16,
+   "total_params_billion": 7.248
+  }
+ },
+ {
+  "model_id": "mistral-7b-v0.3",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 162256,
+   "weights_gib": 3.8774,
+   "kv_gib": 0.2656,
+   "free_gib": 10.2569,
+   "kv_bytes_per_token": 69632.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 39,
+   "total_params_billion": 7.248
+  }
+ },
+ {
+  "model_id": "mistral-7b-v0.3",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1064944,
+   "weights_gib": 7.0005,
+   "kv_gib": 0.25,
+   "free_gib": 64.7495,
+   "kv_bytes_per_token": 65536.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 259,
+   "total_params_billion": 7.248
+  }
+ },
+ {
+  "model_id": "mistral-7b-v0.3",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 16576,
+   "weights_gib": 13.5005,
+   "kv_gib": 16.0,
+   "free_gib": -7.9005,
+   "kv_bytes_per_token": 131072.0,
+   "max_context_at_concurrency": 16576,
+   "max_concurrency_at_context": 2,
+   "total_params_billion": 7.248
+  }
+ },
+ {
+  "model_id": "mistral-7b-v0.3",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 40560,
+   "weights_gib": 3.8774,
+   "kv_gib": 8.5,
+   "free_gib": 2.0226,
+   "kv_bytes_per_token": 69632.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 4,
+   "total_params_billion": 7.248
+  }
+ },
+ {
+  "model_id": "mistral-7b-v0.3",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 266224,
+   "weights_gib": 7.0005,
+   "kv_gib": 8.0,
+   "free_gib": 56.9995,
+   "kv_bytes_per_token": 65536.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 32,
+   "total_params_billion": 7.248
+  }
+ },
+ {
+  "model_id": "mistral-7b-v0.3",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": false,
+   "max_context_memory_only": 66336,
+   "weights_gib": 13.5005,
+   "kv_gib": 16.0,
+   "free_gib": -7.9005,
+   "kv_bytes_per_token": 131072.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 7.248
+  }
+ },
+ {
+  "model_id": "mistral-7b-v0.3",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 162256,
+   "weights_gib": 3.8774,
+   "kv_gib": 8.5,
+   "free_gib": 2.0226,
+   "kv_bytes_per_token": 69632.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 7.248
+  }
+ },
+ {
+  "model_id": "mistral-7b-v0.3",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 1064944,
+   "weights_gib": 7.0005,
+   "kv_gib": 8.0,
+   "free_gib": 56.9995,
+   "kv_bytes_per_token": 65536.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 7.248
+  }
+ },
+ {
+  "model_id": "qwen2.5-7b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 138832,
+   "weights_gib": 14.1852,
+   "kv_gib": 0.2188,
+   "free_gib": 7.1961,
+   "kv_bytes_per_token": 57344.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 33,
+   "total_params_billion": 7.6156
+  }
+ },
+ {
+  "model_id": "qwen2.5-7b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 324672,
+   "weights_gib": 5.1882,
+   "kv_gib": 0.1162,
+   "free_gib": 9.0956,
+   "kv_bytes_per_token": 30464.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 79,
+   "total_params_billion": 7.6156
+  }
+ },
+ {
+  "model_id": "qwen2.5-7b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 2392688,
+   "weights_gib": 8.108,
+   "kv_gib": 0.1094,
+   "free_gib": 63.7826,
+   "kv_bytes_per_token": 28672.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 584,
+   "total_params_billion": 7.6156
+  }
+ },
+ {
+  "model_id": "qwen2.5-7b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 34704,
+   "weights_gib": 14.1852,
+   "kv_gib": 7.0,
+   "free_gib": 0.4148,
+   "kv_bytes_per_token": 57344.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 4,
+   "total_params_billion": 7.6156
+  }
+ },
+ {
+  "model_id": "qwen2.5-7b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 81168,
+   "weights_gib": 5.1882,
+   "kv_gib": 3.7188,
+   "free_gib": 5.4931,
+   "kv_bytes_per_token": 30464.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 9,
+   "total_params_billion": 7.6156
+  }
+ },
+ {
+  "model_id": "qwen2.5-7b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 598160,
+   "weights_gib": 8.108,
+   "kv_gib": 3.5,
+   "free_gib": 60.392,
+   "kv_bytes_per_token": 28672.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 73,
+   "total_params_billion": 7.6156
+  }
+ },
+ {
+  "model_id": "qwen2.5-7b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 138832,
+   "weights_gib": 14.1852,
+   "kv_gib": 7.0,
+   "free_gib": 0.4148,
+   "kv_bytes_per_token": 57344.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 7.6156
+  }
+ },
+ {
+  "model_id": "qwen2.5-7b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 324672,
+   "weights_gib": 5.1882,
+   "kv_gib": 3.7188,
+   "free_gib": 5.4931,
+   "kv_bytes_per_token": 30464.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 7.6156
+  }
+ },
+ {
+  "model_id": "qwen2.5-7b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 2392688,
+   "weights_gib": 8.108,
+   "kv_gib": 3.5,
+   "free_gib": 60.392,
+   "kv_bytes_per_token": 28672.0,
+   "max_context_at_concurrency": 32768,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 7.6156
+  }
+ },
+ {
+  "model_id": "llama-3.1-8b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 54400,
+   "weights_gib": 14.9575,
+   "kv_gib": 0.5,
+   "free_gib": 6.1425,
+   "kv_bytes_per_token": 131072.0,
+   "max_context_at_concurrency": 54400,
+   "max_concurrency_at_context": 13,
+   "total_params_billion": 8.0303
+  }
+ },
+ {
+  "model_id": "llama-3.1-8b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 139792,
+   "weights_gib": 5.3345,
+   "kv_gib": 0.2656,
+   "free_gib": 8.7999,
+   "kv_bytes_per_token": 69632.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 34,
+   "total_params_billion": 8.0303
+  }
+ },
+ {
+  "model_id": "llama-3.1-8b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1041072,
+   "weights_gib": 8.4575,
+   "kv_gib": 0.25,
+   "free_gib": 63.2925,
+   "kv_bytes_per_token": 65536.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 254,
+   "total_params_billion": 8.0303
+  }
+ },
+ {
+  "model_id": "llama-3.1-8b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 13600,
+   "weights_gib": 14.9575,
+   "kv_gib": 16.0,
+   "free_gib": -9.3575,
+   "kv_bytes_per_token": 131072.0,
+   "max_context_at_concurrency": 13600,
+   "max_concurrency_at_context": 1,
+   "total_params_billion": 8.0303
+  }
+ },
+ {
+  "model_id": "llama-3.1-8b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 34944,
+   "weights_gib": 5.3345,
+   "kv_gib": 8.5,
+   "free_gib": 0.5655,
+   "kv_bytes_per_token": 69632.0,
+   "max_context_at_concurrency": 34944,
+   "max_concurrency_at_context": 4,
+   "total_params_billion": 8.0303
+  }
+ },
+ {
+  "model_id": "llama-3.1-8b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 260256,
+   "weights_gib": 8.4575,
+   "kv_gib": 8.0,
+   "free_gib": 55.5425,
+   "kv_bytes_per_token": 65536.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 31,
+   "total_params_billion": 8.0303
+  }
+ },
+ {
+  "model_id": "llama-3.1-8b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 54400,
+   "weights_gib": 14.9575,
+   "kv_gib": 16.0,
+   "free_gib": -9.3575,
+   "kv_bytes_per_token": 131072.0,
+   "max_context_at_concurrency": 54400,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 8.0303
+  }
+ },
+ {
+  "model_id": "llama-3.1-8b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 139792,
+   "weights_gib": 5.3345,
+   "kv_gib": 8.5,
+   "free_gib": 0.5655,
+   "kv_bytes_per_token": 69632.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 1,
+   "total_params_billion": 8.0303
+  }
+ },
+ {
+  "model_id": "llama-3.1-8b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1041072,
+   "weights_gib": 8.4575,
+   "kv_gib": 8.0,
+   "free_gib": 55.5425,
+   "kv_bytes_per_token": 65536.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 7,
+   "total_params_billion": 8.0303
+  }
+ },
+ {
+  "model_id": "qwen3-8b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 46192,
+   "weights_gib": 15.2564,
+   "kv_gib": 0.5625,
+   "free_gib": 5.7811,
+   "kv_bytes_per_token": 147456.0,
+   "max_context_at_concurrency": 40960,
+   "max_concurrency_at_context": 11,
+   "total_params_billion": 8.1907
+  }
+ },
+ {
+  "model_id": "qwen3-8b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 119520,
+   "weights_gib": 5.6797,
+   "kv_gib": 0.2988,
+   "free_gib": 8.4215,
+   "kv_bytes_per_token": 78336.0,
+   "max_context_at_concurrency": 40960,
+   "max_concurrency_at_context": 29,
+   "total_params_billion": 8.1907
+  }
+ },
+ {
+  "model_id": "qwen3-8b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 920592,
+   "weights_gib": 8.7877,
+   "kv_gib": 0.2812,
+   "free_gib": 62.9311,
+   "kv_bytes_per_token": 73728.0,
+   "max_context_at_concurrency": 40960,
+   "max_concurrency_at_context": 224,
+   "total_params_billion": 8.1907
+  }
+ },
+ {
+  "model_id": "qwen3-8b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 11536,
+   "weights_gib": 15.2564,
+   "kv_gib": 18.0,
+   "free_gib": -11.6564,
+   "kv_bytes_per_token": 147456.0,
+   "max_context_at_concurrency": 11536,
+   "max_concurrency_at_context": 1,
+   "total_params_billion": 8.1907
+  }
+ },
+ {
+  "model_id": "qwen3-8b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 29872,
+   "weights_gib": 5.6797,
+   "kv_gib": 9.5625,
+   "free_gib": -0.8422,
+   "kv_bytes_per_token": 78336.0,
+   "max_context_at_concurrency": 29872,
+   "max_concurrency_at_context": 3,
+   "total_params_billion": 8.1907
+  }
+ },
+ {
+  "model_id": "qwen3-8b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 230144,
+   "weights_gib": 8.7877,
+   "kv_gib": 9.0,
+   "free_gib": 54.2123,
+   "kv_bytes_per_token": 73728.0,
+   "max_context_at_concurrency": 40960,
+   "max_concurrency_at_context": 28,
+   "total_params_billion": 8.1907
+  }
+ },
+ {
+  "model_id": "qwen3-8b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": false,
+   "max_context_memory_only": 46192,
+   "weights_gib": 15.2564,
+   "kv_gib": 18.0,
+   "free_gib": -11.6564,
+   "kv_bytes_per_token": 147456.0,
+   "max_context_at_concurrency": 40960,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 8.1907
+  }
+ },
+ {
+  "model_id": "qwen3-8b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": false,
+   "max_context_memory_only": 119520,
+   "weights_gib": 5.6797,
+   "kv_gib": 9.5625,
+   "free_gib": -0.8422,
+   "kv_bytes_per_token": 78336.0,
+   "max_context_at_concurrency": 40960,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 8.1907
+  }
+ },
+ {
+  "model_id": "qwen3-8b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 920592,
+   "weights_gib": 8.7877,
+   "kv_gib": 9.0,
+   "free_gib": 54.2123,
+   "kv_bytes_per_token": 73728.0,
+   "max_context_at_concurrency": 40960,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 8.1907
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 23264,
+   "weights_gib": 17.214,
+   "kv_gib": 1.3125,
+   "free_gib": 3.0735,
+   "kv_bytes_per_token": 344064.0,
+   "max_context_at_concurrency": 8192,
+   "max_concurrency_at_context": 3,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 97664,
+   "weights_gib": 5.7375,
+   "kv_gib": 0.6973,
+   "free_gib": 7.9652,
+   "kv_bytes_per_token": 182784.0,
+   "max_context_at_concurrency": 8192,
+   "max_concurrency_at_context": 12,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 776560,
+   "weights_gib": 9.4621,
+   "kv_gib": 0.6562,
+   "free_gib": 61.8817,
+   "kv_bytes_per_token": 172032.0,
+   "max_context_at_concurrency": 8192,
+   "max_concurrency_at_context": 95,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": false,
+   "max_context_memory_only": 3408,
+   "weights_gib": 17.214,
+   "kv_gib": 23.625,
+   "free_gib": -19.239,
+   "kv_bytes_per_token": 344064.0,
+   "max_context_at_concurrency": 3408,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": false,
+   "max_context_memory_only": 21344,
+   "weights_gib": 5.7375,
+   "kv_gib": 12.5508,
+   "free_gib": -3.8883,
+   "kv_bytes_per_token": 182784.0,
+   "max_context_at_concurrency": 8192,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 191056,
+   "weights_gib": 9.4621,
+   "kv_gib": 11.8125,
+   "free_gib": 50.7254,
+   "kv_bytes_per_token": 172032.0,
+   "max_context_at_concurrency": 8192,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": false,
+   "max_context_memory_only": 23264,
+   "weights_gib": 17.214,
+   "kv_gib": 21.6562,
+   "free_gib": -17.2703,
+   "kv_bytes_per_token": 344064.0,
+   "max_context_at_concurrency": 8192,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": false,
+   "max_context_memory_only": 97664,
+   "weights_gib": 5.7375,
+   "kv_gib": 11.5049,
+   "free_gib": -2.8424,
+   "kv_bytes_per_token": 182784.0,
+   "max_context_at_concurrency": 8192,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "UNSUPPORTED_CONFIGURATION",
+   "memory_fits": true,
+   "max_context_memory_only": 776560,
+   "weights_gib": 9.4621,
+   "kv_gib": 10.8281,
+   "free_gib": 51.7098,
+   "kv_bytes_per_token": 172032.0,
+   "max_context_at_concurrency": 8192,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "gemma-3-12b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 0,
+   "weights_gib": 21.9159,
+   "kv_gib": 0.5625,
+   "free_gib": -0.8784,
+   "kv_bytes_per_token": 393216.0,
+   "max_context_at_concurrency": 0,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 11.766
+  }
+ },
+ {
+  "model_id": "gemma-3-12b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 220544,
+   "weights_gib": 7.0823,
+   "kv_gib": 0.2988,
+   "free_gib": 7.0188,
+   "kv_bytes_per_token": 208896.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 24,
+   "total_params_billion": 11.766
+  }
+ },
+ {
+  "model_id": "gemma-3-12b",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1964352,
+   "weights_gib": 11.8964,
+   "kv_gib": 0.2812,
+   "free_gib": 59.8223,
+   "kv_bytes_per_token": 196608.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 213,
+   "total_params_billion": 11.766
+  }
+ },
+ {
+  "model_id": "gemma-3-12b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 0,
+   "weights_gib": 21.9159,
+   "kv_gib": 9.25,
+   "free_gib": -9.5659,
+   "kv_bytes_per_token": 393216.0,
+   "max_context_at_concurrency": 0,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 11.766
+  }
+ },
+ {
+  "model_id": "gemma-3-12b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 51296,
+   "weights_gib": 7.0823,
+   "kv_gib": 4.9141,
+   "free_gib": 2.4036,
+   "kv_bytes_per_token": 208896.0,
+   "max_context_at_concurrency": 51296,
+   "max_concurrency_at_context": 5,
+   "total_params_billion": 11.766
+  }
+ },
+ {
+  "model_id": "gemma-3-12b",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 487248,
+   "weights_gib": 11.8964,
+   "kv_gib": 4.625,
+   "free_gib": 55.4786,
+   "kv_bytes_per_token": 196608.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 51,
+   "total_params_billion": 11.766
+  }
+ },
+ {
+  "model_id": "gemma-3-12b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 0,
+   "weights_gib": 21.9159,
+   "kv_gib": 8.3125,
+   "free_gib": -8.6284,
+   "kv_bytes_per_token": 393216.0,
+   "max_context_at_concurrency": 0,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 11.766
+  }
+ },
+ {
+  "model_id": "gemma-3-12b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 220544,
+   "weights_gib": 7.0823,
+   "kv_gib": 4.416,
+   "free_gib": 2.9016,
+   "kv_bytes_per_token": 208896.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 1,
+   "total_params_billion": 11.766
+  }
+ },
+ {
+  "model_id": "gemma-3-12b",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 1964352,
+   "weights_gib": 11.8964,
+   "kv_gib": 4.1562,
+   "free_gib": 55.9473,
+   "kv_bytes_per_token": 196608.0,
+   "max_context_at_concurrency": 131072,
+   "max_concurrency_at_context": 14,
+   "total_params_billion": 11.766
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 0,
+   "weights_gib": 29.2556,
+   "kv_gib": 0.1187,
+   "free_gib": -7.7743,
+   "kv_bytes_per_token": 31104.0,
+   "max_context_at_concurrency": 0,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 15.7065
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 403984,
+   "weights_gib": 8.1828,
+   "kv_gib": 0.063,
+   "free_gib": 6.1542,
+   "kv_bytes_per_token": 16524.0,
+   "max_context_at_concurrency": 163840,
+   "max_concurrency_at_context": 98,
+   "total_params_billion": 15.7065
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 4096,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 3933888,
+   "weights_gib": 15.0217,
+   "kv_gib": 0.0593,
+   "free_gib": 56.919,
+   "kv_bytes_per_token": 15552.0,
+   "max_context_at_concurrency": 163840,
+   "max_concurrency_at_context": 960,
+   "total_params_billion": 15.7065
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 0,
+   "weights_gib": 29.2556,
+   "kv_gib": 3.7969,
+   "free_gib": -11.4525,
+   "kv_bytes_per_token": 31104.0,
+   "max_context_at_concurrency": 0,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 15.7065
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 100992,
+   "weights_gib": 8.1828,
+   "kv_gib": 2.0171,
+   "free_gib": 4.2001,
+   "kv_bytes_per_token": 16524.0,
+   "max_context_at_concurrency": 100992,
+   "max_concurrency_at_context": 12,
+   "total_params_billion": 15.7065
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 32768,
+   "concurrency": 4,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 983472,
+   "weights_gib": 15.0217,
+   "kv_gib": 1.8984,
+   "free_gib": 55.0798,
+   "kv_bytes_per_token": 15552.0,
+   "max_context_at_concurrency": 163840,
+   "max_concurrency_at_context": 120,
+   "total_params_billion": 15.7065
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 24.0,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 0,
+   "weights_gib": 29.2556,
+   "kv_gib": 3.7969,
+   "free_gib": -11.4525,
+   "kv_bytes_per_token": 31104.0,
+   "max_context_at_concurrency": 0,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 15.7065
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 16.0,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "q8_0",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 403984,
+   "weights_gib": 8.1828,
+   "kv_gib": 2.0171,
+   "free_gib": 4.2001,
+   "kv_bytes_per_token": 16524.0,
+   "max_context_at_concurrency": 163840,
+   "max_concurrency_at_context": 3,
+   "total_params_billion": 15.7065
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 131072,
+   "concurrency": 1,
+   "vram_gib": 80.0,
+   "weight_dtype": "fp8",
+   "kv_dtype": "fp8",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 3933888,
+   "weights_gib": 15.0217,
+   "kv_gib": 1.8984,
+   "free_gib": 55.0798,
+   "kv_bytes_per_token": 15552.0,
+   "max_context_at_concurrency": 163840,
+   "max_concurrency_at_context": 30,
+   "total_params_billion": 15.7065
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 16,
+   "concurrency": 1,
+   "vram_gib": 2,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 1.3729782581329346,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": false,
+   "status": "INFEASIBLE_L0",
+   "memory_fits": false,
+   "max_context_memory_only": 0,
+   "weights_gib": 0.4268,
+   "kv_gib": 0.0002,
+   "free_gib": -0.0,
+   "kv_bytes_per_token": 12288.0,
+   "max_context_at_concurrency": 0,
+   "max_concurrency_at_context": 0,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "qwen2.5-0.5b",
+  "query": {
+   "context_length": 16,
+   "concurrency": 1,
+   "vram_gib": 2,
+   "weight_dtype": "int4_g128",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 1.3729782581329344,
+   "block_size": 16
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 16,
+   "weights_gib": 0.4268,
+   "kv_gib": 0.0002,
+   "free_gib": 0.0,
+   "kv_bytes_per_token": 12288.0,
+   "max_context_at_concurrency": 16,
+   "max_concurrency_at_context": 1,
+   "total_params_billion": 0.494
+  }
+ },
+ {
+  "model_id": "gemma-2-9b",
+  "query": {
+   "context_length": 8192,
+   "concurrency": 1,
+   "vram_gib": 48,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 33
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 158037,
+   "weights_gib": 17.214,
+   "kv_gib": 1.9774,
+   "free_gib": 24.0086,
+   "kv_bytes_per_token": 344064.0,
+   "max_context_at_concurrency": 8192,
+   "max_concurrency_at_context": 13,
+   "total_params_billion": 9.2417
+  }
+ },
+ {
+  "model_id": "deepseek-v2-lite",
+  "query": {
+   "context_length": 131071,
+   "concurrency": 1,
+   "vram_gib": 48,
+   "weight_dtype": "bf16",
+   "kv_dtype": "bf16",
+   "gpu_memory_utilization": 0.9,
+   "runtime_reserve_gib": 0.0,
+   "block_size": 33
+  },
+  "expected": {
+   "fits": true,
+   "status": "FEASIBLE_L0_CONDITIONAL",
+   "memory_fits": true,
+   "max_context_memory_only": 481371,
+   "weights_gib": 29.2556,
+   "kv_gib": 3.797,
+   "free_gib": 10.1474,
+   "kv_bytes_per_token": 31104.0,
+   "max_context_at_concurrency": 163840,
+   "max_concurrency_at_context": 3,
+   "total_params_billion": 15.7065
+  }
+ }
+]

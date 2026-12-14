@@ -20,7 +20,7 @@ async function testPage(browser, name, device) {
     // La portada responde la pregunta principal sin clics.
     await page.getByRole("heading", { name: "¿Cabe este modelo en tu GPU?", exact: true }).waitFor();
     assert.equal(await page.getByLabel("Modelo", { exact: true }).inputValue(), "qwen2.5-7b");
-    assert.match(await page.locator(".verdict-text").innerText(), /^(Cabe|No cabe)/);
+    assert.match(await page.locator(".verdict-text").innerText(), /^(Compatible solo en L0|No cabe)/);
     await page.getByRole("button", { name: "Laboratorios", exact: true }).click();
     let controls = 0;
     for (const [area, label] of Object.entries(areas)) {

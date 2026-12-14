@@ -307,47 +307,47 @@
   "gpus": [
     {
       "id": "rtx-4060-ti-16",
-      "label": "RTX 4060 Ti 16 GB",
+      "label": "RTX 4060 Ti 16 GB (nominal)",
       "vram_gib": 16
     },
     {
       "id": "rtx-4080-super",
-      "label": "RTX 4080 SUPER 16 GB",
+      "label": "RTX 4080 SUPER 16 GB (nominal)",
       "vram_gib": 16
     },
     {
       "id": "rtx-3090",
-      "label": "RTX 3090 24 GB",
+      "label": "RTX 3090 24 GB (nominal)",
       "vram_gib": 24
     },
     {
       "id": "rtx-4090",
-      "label": "RTX 4090 24 GB",
+      "label": "RTX 4090 24 GB (nominal)",
       "vram_gib": 24
     },
     {
       "id": "l4",
-      "label": "NVIDIA L4 24 GB",
+      "label": "NVIDIA L4 24 GB (nominal)",
       "vram_gib": 24
     },
     {
       "id": "a100-40",
-      "label": "A100 40 GB",
+      "label": "A100 40 GB (nominal)",
       "vram_gib": 40
     },
     {
       "id": "l40s",
-      "label": "L40S 48 GB",
+      "label": "L40S 48 GB (nominal)",
       "vram_gib": 48
     },
     {
       "id": "a100-80",
-      "label": "A100 80 GB",
+      "label": "A100 80 GB (nominal)",
       "vram_gib": 80
     },
     {
       "id": "h100-80",
-      "label": "H100 80 GB",
+      "label": "H100 80 GB (nominal)",
       "vram_gib": 80
     }
   ],

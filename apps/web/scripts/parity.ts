@@ -22,6 +22,8 @@ for (const c of cases) {
   const e = c.expected;
   const checks: Array<[string, boolean]> = [
     ["fits", r.fits === e.fits],
+    ["mha_equivalent_kv_gib", close(r.mhaEquivalentKvGib, e.mha_equivalent_kv_gib as number, 1e-4)],
+    ["kv_reduction_vs_mha", close(r.kvReductionVsMha, e.kv_reduction_vs_mha as number, 1e-6)],
     ["status", r.status === e.status],
     ["memory_fits", r.memoryFits === e.memory_fits],
     ["max_context_memory_only", r.maxContextMemoryOnly === e.max_context_memory_only],
@@ -46,6 +48,15 @@ const invalid: [string,unknown][] = [["num_hidden_layers",0],["hidden_size","abc
 for (const [key,value] of invalid) {
   try { specFromHfConfig({...base,[key]:value}); failures++; console.error(`config inválido aceptado: ${key}`); } catch { /* esperado */ }
 }
+// Independent checks of the corrected dimensions and text-only scope.
+const deepseek = (byId.get("deepseek-v2-lite") as {config: Record<string,unknown>}).config;
+const mla = specFromHfConfig(deepseek);
+if (mla.mhaValuesPerLayer !== 5120 || !close(plan(mla, {...cases[0].query, context_length:4096}).kvReductionVsMha, 0.8875, 1e-6)) failures++;
+const v3 = specFromHfConfig({...deepseek, model_type:"deepseek_v3", hidden_size:7168, num_attention_heads:128, num_key_value_heads:128});
+if (v3.mhaValuesPerLayer !== 40960) failures++;
+const gemma = (byId.get("gemma-3-12b") as {config: Record<string,unknown>}).config;
+const textOnly = specFromHfConfig({model_type:"gemma3", text_config:{...gemma, rope_scaling:{factor:4}}, vision_config:{}});
+if (!textOnly.notes.some(n => n.includes("Alcance textual")) || !textOnly.notes.some(n => n.includes("RoPE scaling"))) failures++;
 const invalidQueries = [{vram_gib:"8"}, {vram_gib:true}, {concurrency:1.5}, {weight_dtype:"toString"}, {kv_dtype:"__proto__"}];
 for (const patch of invalidQueries) {
   try {

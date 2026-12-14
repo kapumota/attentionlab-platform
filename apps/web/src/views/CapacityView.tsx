@@ -24,7 +24,7 @@ export function contextLimitReason(r: PlanResult): string {
 export function fitLabel(r: PlanResult, contextLength: number): string {
   if (r.declaredContextLimit === null) return "límite desconocido";
   if (contextLength > r.declaredContextLimit) return "excede contexto";
-  return r.fits ? "sí" : "no";
+  return r.fits ? "solo L0" : "no";
 }
 
 export function verdict(r: PlanResult, q: CapacityQuery): string {
@@ -33,14 +33,14 @@ export function verdict(r: PlanResult, q: CapacityQuery): string {
     return "El config.json no declara max_position_embeddings, así que no se puede saber si el modelo admite ese contexto.";
   }
   if (r.status === "UNSUPPORTED_CONFIGURATION") {
-    return `El modelo declara un contexto máximo de ${fmtTokens(r.declaredContextLimit)} tokens; ${ctx} lo excede.`;
+    return `El modelo declara un contexto máximo de ${fmtTokens(r.declaredContextLimit)} tokens; ${ctx} lo excede. No se infieren extensiones RoPE/YaRN no modeladas.`;
   }
   if (r.weightsOverflow) {
     return `No cabe. Solo los pesos ocupan ${fmtGib(r.weightsGib)} y la memoria utilizable es ${fmtGib(r.usableGib - r.reserveGib)}. Prueba pesos en INT4 o una GPU más grande.`;
   }
   if (r.fits) {
     const verb = q.concurrency === 1 ? "ocupa" : "ocupan";
-    return `Cabe (cálculo L0, sin garantía de ejecución). ${conv(q.concurrency)} de ${ctx} tokens ${verb} ${fmtGib(r.kvGib)} de KV cache y sobran ${fmtGib(r.freeGib)}. Con ese contexto caben hasta ${conv(r.maxConcurrencyAtContext)}.`;
+    return `Compatible solo en L0 (ejecución física no confirmada). ${conv(q.concurrency)} de ${ctx} tokens ${verb} ${fmtGib(r.kvGib)} de KV cache y sobran ${fmtGib(r.freeGib)}. Cota lógica: hasta ${conv(r.maxConcurrencyAtContext)}. ${q.runtime_reserve_gib === 0 ? "Reserva cero: margen del motor sin cuantificar." : "Reserva declarada, no calibrada por esta herramienta."}`;
   }
   const alt = r.maxConcurrencyAtContext ? `caben hasta ${conv(r.maxConcurrencyAtContext)} de ${ctx}` : `no cabe ninguna conversación de ${ctx}`;
   const ctxAlt = r.maxContextAtConcurrency ? fmtTokens(r.maxContextAtConcurrency) : "0";
@@ -127,7 +127,8 @@ export function CapacityView(props: Props) {
         </label>
         <label>
           VRAM (GiB)
-          <input type="number" min={1} max={4096} step={1} value={query.vram_gib} onChange={(e) => set({ vram_gib: Math.min(4096, Math.max(1, Number(e.target.value) || 1)) })} />
+          <input aria-label="VRAM (GiB)" type="number" min={1} max={4096} step="any" value={query.vram_gib} onChange={(e) => set({ vram_gib: Math.min(4096, Math.max(1, Number(e.target.value) || 1)) })} />
+          <small>El preset es nominal, no una medición. Introduce la memoria disponible real y ajusta la fracción del motor.</small>
         </label>
 
         <label>
@@ -193,8 +194,9 @@ export function CapacityView(props: Props) {
       </section>
 
       <section className="results" hidden={!!props.customError}>
-        <div className={`card verdict ${r.fits ? "ok" : "no"}`}>
+        <div className={`card verdict ${r.fits ? "conditional" : "no"}`}>
           <p className="verdict-text">{verdict(r, query)}</p>
+          {model.spec.notes.length > 0 && <p className="muted small">{model.spec.notes.join(" ")}</p>}
           <p className="muted">
             {model.spec.name} · {r.totalParamsBillion.toFixed(2)} B parámetros ·{" "}
             {MODELS.find(entry => entry.id === model.id)?.provenance?.status === "VERIFIED_SHAPES"
@@ -272,7 +274,7 @@ export function CapacityView(props: Props) {
                     <td>{row.r.totalParamsBillion.toFixed(2)} B</td>
                     <td>{(row.r.kvBytesPerToken / 1024).toFixed(0)} KiB</td>
                     <td>{fmtGib(row.r.weightsGib, 1)}</td>
-                    <td className={row.r.fits ? "yes" : "nope"}>{fitLabel(row.r, query.context_length)}</td>
+                    <td className={row.r.fits ? "" : "nope"}>{fitLabel(row.r, query.context_length)}</td>
                     <td>{row.r.maxContextAtConcurrency ? fmtTokens(row.r.maxContextAtConcurrency) : "0"}</td>
                     <td>{row.r.maxConcurrencyAtContext}</td>
                   </tr>

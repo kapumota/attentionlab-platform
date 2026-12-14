@@ -29,6 +29,7 @@ export interface ModelSpec {
   numHeads: number;
   numKvHeads: number;
   headDim: number;
+  mhaValuesPerLayer: number;
   layers: LayerSpec[];
   params: Params;
   notes: string[];
@@ -139,12 +140,16 @@ export function specFromHfConfig(raw: HfConfig, name?: string): ModelSpec {
   const hd = opt(cfg, "head_dim") ?? Math.floor(h / nh);
   if (hd < 1) throw new Error("head_dim inválido");
   const notes: string[] = [];
+  if ("text_config" in raw || modelType === "gemma3" || modelType === "gemma3_text") notes.push("Alcance textual: no incluye torre de visión ni proyector multimodal; no confirma el checkpoint completo.");
+  if (cfg.rope_scaling != null) notes.push("RoPE scaling declarado: no se infiere una extensión adicional al límite de contexto publicado.");
+  let mhaValuesPerLayer = 2 * nh * hd;
   let layers: LayerSpec[];
   let params: Params;
 
   if (modelType === "deepseek_v2" || modelType === "deepseek_v3") {
     const kvRank = num(cfg, "kv_lora_rank");
     const rope = num(cfg, "qk_rope_head_dim");
+    mhaValuesPerLayer = nh * (num(cfg, "qk_nope_head_dim") + rope + num(cfg, "v_head_dim"));
     layers = Array.from({ length: L }, () => ({ kind: "mla" as const, window: null, cachedValuesPerToken: kvRank + rope }));
     params = deepseekParams(cfg, h, nh, L);
     notes.push(`MLA: se cachea c_KV (${kvRank}) y la clave RoPE (${rope}) por token y capa, sin factor 2.`);
@@ -157,7 +162,7 @@ export function specFromHfConfig(raw: HfConfig, name?: string): ModelSpec {
   if (nSliding) notes.push(`${nSliding} de ${L} capas usan ventana deslizante.`);
 
   if (totalParams(params) > 2**43) throw new Error("parámetros fuera de rango");
-  return { maxPositionEmbeddings: opt(cfg,"max_position_embeddings"), name: name ?? modelType, modelType, numLayers: L, hiddenSize: h, numHeads: nh, numKvHeads: nkv, headDim: hd, layers, params, notes };
+  return { maxPositionEmbeddings: opt(cfg,"max_position_embeddings"), name: name ?? modelType, modelType, numLayers: L, hiddenSize: h, numHeads: nh, numKvHeads: nkv, headDim: hd, mhaValuesPerLayer, layers, params, notes };
 }
 
 function layerKinds(cfg: HfConfig, modelType: string, L: number): Array<[LayerKind, number | null]> {
@@ -372,7 +377,7 @@ export function plan(spec: ModelSpec, q: CapacityQuery): PlanResult {
   const [budget, scale] = kvBudget(spec, q);
   const memoryFits = BigInt(q.concurrency) * kvTicks(spec, q.context_length, q) * scale <= budget;
   const mhaKv =
-    q.concurrency * KV_DTYPE_BYTES[q.kv_dtype] * ceilTo(q.context_length, q.block_size) * spec.numLayers * 2 * spec.numHeads * spec.headDim;
+    q.concurrency * KV_DTYPE_BYTES[q.kv_dtype] * ceilTo(q.context_length, q.block_size) * spec.numLayers * spec.mhaValuesPerLayer;
   const layerSummary: Record<string, number> = {};
   for (const l of spec.layers) layerSummary[l.kind] = (layerSummary[l.kind] ?? 0) + 1;
   const contextOk = spec.maxPositionEmbeddings !== null && q.context_length <= spec.maxPositionEmbeddings;

@@ -75,6 +75,9 @@ class ModelSpec:
     max_position_embeddings: int | None = None
     notes: tuple[str, ...] = field(default_factory=tuple)
 
+    # Dimensiones explícitas para la referencia MHA hipotética de MLA.
+    mha_values_per_layer: int | None = None
+
     @property
     def is_mla(self) -> bool:
         return any(layer.kind == "mla" for layer in self.layers)
@@ -82,7 +85,8 @@ class ModelSpec:
     @property
     def mha_equivalent_values_per_token(self) -> int:
         """Elementos por token de una referencia MHA con las mismas capas y heads."""
-        return self.num_layers * 2 * self.num_attention_heads * self.head_dim
+        return self.num_layers * (self.mha_values_per_layer if self.mha_values_per_layer is not None
+                                  else 2 * self.num_attention_heads * self.head_dim)
 
 
 # Solo enteros JSON; evita conversiones silenciosas y tamaños abusivos.
@@ -246,6 +250,7 @@ def spec_from_hf_config(cfg: Mapping[str, Any], name: str | None = None) -> Mode
         raise UnsupportedConfigError("config.json debe ser un objeto")
     if "text_config" in cfg and not isinstance(cfg["text_config"], Mapping):
         raise UnsupportedConfigError("text_config debe ser un objeto")
+    nested = "text_config" in cfg
     cfg = _text_config(cfg)
     model_type = cfg.get("model_type")
     if not isinstance(model_type, str) or model_type not in SUPPORTED_MODEL_TYPES:
@@ -281,12 +286,18 @@ def spec_from_hf_config(cfg: Mapping[str, Any], name: str | None = None) -> Mode
     if hd < 1:
         raise UnsupportedConfigError("head_dim inválido")
     notes: list[str] = []
+    if nested or model_type in {"gemma3", "gemma3_text"}:
+        notes.append("Alcance textual: no incluye torre de visión ni proyector multimodal; no confirma el checkpoint completo.")
+    if cfg.get("rope_scaling") is not None:
+        notes.append("RoPE scaling declarado: no se infiere una extensión adicional al límite de contexto publicado.")
+    mha_values = 2 * nh * hd
 
     kinds = _layer_kinds(cfg, model_type, n_layers)
     layers: list[LayerSpec] = []
     if model_type in {"deepseek_v2", "deepseek_v3"}:
         kv_rank = int(_require(cfg, "kv_lora_rank"))
         rope = int(_require(cfg, "qk_rope_head_dim"))
+        mha_values = nh * (int(_require(cfg, "qk_nope_head_dim")) + rope + int(_require(cfg, "v_head_dim")))
         per_layer = kv_rank + rope  # latente comprimido c_KV + clave RoPE desacoplada
         layers = [LayerSpec("mla", None, per_layer) for _ in range(n_layers)]
         params = _deepseek_params(cfg, h, nh, n_layers)
@@ -317,4 +328,5 @@ def spec_from_hf_config(cfg: Mapping[str, Any], name: str | None = None) -> Mode
         params=params,
         max_position_embeddings=int(cfg["max_position_embeddings"]) if cfg.get("max_position_embeddings") is not None else None,
         notes=tuple(notes),
+        mha_values_per_layer=mha_values,
     )

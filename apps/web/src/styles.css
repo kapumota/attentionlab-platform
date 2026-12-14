@@ -57,7 +57,7 @@ small { color: var(--muted); }
 .advanced { display: flex; flex-direction: column; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
 
 .verdict { border-left: 5px solid; }
-.verdict.ok { border-left-color: var(--ok); background: var(--ok-bg); }
+.verdict.conditional { border-left-color: var(--kv); background: var(--card); }
 .verdict.no { border-left-color: var(--no); background: var(--no-bg); }
 .verdict-text { font-size: 1.15rem; font-weight: 600; margin: 0 0 6px; }
 .muted { color: var(--muted); margin: 0; }

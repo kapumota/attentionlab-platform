@@ -53,6 +53,8 @@ def parity_cases() -> list[dict]:
                 "query": q.__dict__,
                 "expected": {
                     "fits": r.fits,
+                    "mha_equivalent_kv_gib": r.mha_equivalent_kv_gib.value,
+                    "kv_reduction_vs_mha": r.kv_reduction_vs_mha,
                     "status": r.status,
                     "memory_fits": r.memory_fits,
                     "max_context_memory_only": r.max_context_memory_only,

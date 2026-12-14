@@ -22,7 +22,7 @@ curl -s localhost:7860/api/capacity/plan -H 'content-type: application/json' \
   -d '{"model_id":"qwen2.5-7b","vram_gib":16,"context_length":32768}' | jq -r .verdict
 ```
 
-En BF16 no cabe: faltan 1.54 GiB. Con pesos INT4 (`"weight_dtype":"int4_g128"`) caben hasta 5 conversaciones de 32k, y con pesos INT4 más KV en FP8 (`"kv_dtype":"fp8"`) hasta 10.
+En BF16 no cabe: faltan 1.54 GiB. Con pesos INT4 (`"weight_dtype":"int4_g128"`) la cota lógica es de 5 conversaciones de 32k, y con pesos INT4 más KV en FP8 (`"kv_dtype":"fp8"`) de 10. Son cotas L0 con reserva de runtime cero, no garantías de ejecución. Introduce la VRAM disponible y una reserva medida en tu motor. Los presets son nominales; no se infieren extensiones RoPE/YaRN. En Gemma 3 se calcula únicamente el componente textual, sin torre de visión ni proyector.
 
 **2. ¿Por qué Gemma 3 12B admite más contexto que Llama 3.1 8B si tiene más parámetros?** Porque 40 de sus 48 capas solo guardan los últimos 1024 tokens. La vista "KV cache por capa" lo muestra capa por capa.
 
@@ -61,6 +61,7 @@ PYTHONPATH=apps/api python -m pytest apps/api/tests -q
 
 ## Más información
 
+- [Alcance y preservación de ingeniería](docs/CIERRE_INGENIERIA.md)
 - [Reglas para quien modifique el código](docs/REGLAS_DESARROLLO.md)
 - [Despliegue en Hugging Face](docs/DESPLIEGUE.md)
 - [Auditorías de versiones anteriores](docs/auditoria/)

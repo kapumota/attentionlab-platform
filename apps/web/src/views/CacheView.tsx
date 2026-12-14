@@ -22,7 +22,7 @@ function kvByKind(spec: ModelSpec, T: number, kvDtype: string) {
 }
 
 function mhaEquivalent(spec: ModelSpec, T: number, kvDtype: string) {
-  return T * spec.numLayers * 2 * spec.numHeads * spec.headDim * KV_DTYPE_BYTES[kvDtype];
+  return T * spec.numLayers * spec.mhaValuesPerLayer * KV_DTYPE_BYTES[kvDtype];
 }
 
 export function CacheView({ model, modelId, onModelId, query }: Props) {
@@ -132,7 +132,7 @@ export function CacheView({ model, modelId, onModelId, query }: Props) {
         <div className="legend">
           {k.full > 0 && <span><i className="full" /> Atención completa: guarda los {fmtTokens(T)} tokens</span>}
           {k.sliding > 0 && <span><i className="sliding" /> Ventana: guarda solo los últimos {spec.layers.find((l) => l.kind === "sliding")?.window} tokens</span>}
-          {k.mla > 0 && <span><i className="mla" /> MLA: guarda todos los tokens, pero {spec.layers[0].cachedValuesPerToken} valores por token en vez de {2 * spec.numHeads * spec.headDim}</span>}
+          {k.mla > 0 && <span><i className="mla" /> MLA: guarda todos los tokens, pero {spec.layers[0].cachedValuesPerToken} valores por token en vez de {spec.mhaValuesPerLayer}</span>}
         </div>
         {spec.notes.length > 0 && <p className="muted small">{spec.notes.join(" ")}</p>}
       </section>

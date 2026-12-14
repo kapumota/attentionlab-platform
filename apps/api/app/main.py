@@ -9,7 +9,7 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.core.http_limits import RequestBodyLimit
+from app.core.http_limits import RequestBodyLimit, RequestRateLimit
 from app.routers import capacity, health, llm
 from app.version import APP_VERSION
 
@@ -31,9 +31,14 @@ def create_app() -> FastAPI:
         return JSONResponse(status_code=422, content={"detail": detail})
 
     application.add_middleware(RequestBodyLimit)
+    application.add_middleware(RequestRateLimit)
+    # El frontend de producción y el proxy Vite usan el mismo origen.
+    origins = [value.strip() for value in os.getenv("ATTENTIONLAB_CORS_ORIGINS", "").split(",") if value.strip()]
+    if "*" in origins:
+        raise ValueError("ATTENTIONLAB_CORS_ORIGINS requiere orígenes explícitos")
     application.add_middleware(
         CORSMiddleware,
-        allow_origins=["*"],
+        allow_origins=origins,
         allow_credentials=False,
         allow_methods=["GET", "POST"],
         allow_headers=["*"],

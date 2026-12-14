@@ -17,6 +17,12 @@ bash scripts/validate-docker.sh
 
 `validate-browser.sh` inicia Uvicorn con el bundle compilado, verifica HTTP y prueba ambos tamaños de pantalla en Chromium. `validate-docker.sh` ejecuta `docker build` y `docker run`, verifica HTTP contra el contenedor y elimina el contenedor de prueba al finalizar. Si Docker requiere permisos, usa un runner ya autorizado con acceso al daemon.
 
+## Límites de la API pública
+
+El frontend servido por FastAPI y el proxy Vite son del mismo origen. Para clientes web de otro origen, configurar `ATTENTIONLAB_CORS_ORIGINS` con una lista de orígenes completos separados por comas (sin comodín). No es un mecanismo de autenticación. Los POST a `/api/` tienen un máximo de 256 KiB y un límite por proceso de 120 solicitudes por peer ASGI y 600 globales en una ventana fija de 60 segundos. La respuesta 429 incluye `Retry-After`. No se interpretan cabeceras de IP en el middleware; configurar los proxies de confianza en el servidor ASGI. Detrás de un proxy compartido el límite por peer puede agrupar clientes; no sustituye el control distribuido de un proxy perimetral.
+
+Se conserva el identificador público `kapumota/attentio-ai-lab` por compatibilidad con enlaces publicados.
+
 ## Sincronización después de la revisión
 
 1. Abre un PR del candidato y verifica CI incluyendo el job de build y smoke Docker.

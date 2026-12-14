@@ -70,15 +70,15 @@ class GpuPreset:
 
 
 GPU_PRESETS: tuple[GpuPreset, ...] = (
-    GpuPreset("rtx-4060-ti-16", "RTX 4060 Ti 16 GB", 16),
-    GpuPreset("rtx-4080-super", "RTX 4080 SUPER 16 GB", 16),
-    GpuPreset("rtx-3090", "RTX 3090 24 GB", 24),
-    GpuPreset("rtx-4090", "RTX 4090 24 GB", 24),
-    GpuPreset("l4", "NVIDIA L4 24 GB", 24),
-    GpuPreset("a100-40", "A100 40 GB", 40),
-    GpuPreset("l40s", "L40S 48 GB", 48),
-    GpuPreset("a100-80", "A100 80 GB", 80),
-    GpuPreset("h100-80", "H100 80 GB", 80),
+    GpuPreset("rtx-4060-ti-16", "RTX 4060 Ti 16 GB (nominal)", 16),
+    GpuPreset("rtx-4080-super", "RTX 4080 SUPER 16 GB (nominal)", 16),
+    GpuPreset("rtx-3090", "RTX 3090 24 GB (nominal)", 24),
+    GpuPreset("rtx-4090", "RTX 4090 24 GB (nominal)", 24),
+    GpuPreset("l4", "NVIDIA L4 24 GB (nominal)", 24),
+    GpuPreset("a100-40", "A100 40 GB (nominal)", 40),
+    GpuPreset("l40s", "L40S 48 GB (nominal)", 48),
+    GpuPreset("a100-80", "A100 80 GB (nominal)", 80),
+    GpuPreset("h100-80", "H100 80 GB (nominal)", 80),
 )
 
 
@@ -271,7 +271,7 @@ def plan(spec: ModelSpec, q: CapacityQuery) -> CapacityResult:
     elif not context_ok:
         verdict = (
             f"Fuera de contexto: el modelo declara {_fmt_ctx(spec.max_position_embeddings)} tokens "
-            f"y se pidieron {ctx}."
+            f"y se pidieron {ctx}. No se infieren extensiones RoPE/YaRN no modeladas."
         )
     elif w > usable - reserve:
         verdict = (
@@ -281,9 +281,10 @@ def plan(spec: ModelSpec, q: CapacityQuery) -> CapacityResult:
     elif fits:
         verb = "usa" if q.concurrency == 1 else "usan"
         verdict = (
-            f"Cabe (cálculo L0, sin garantía de ejecución): {seqs(q.concurrency)} de {ctx} tokens {verb} "
+            f"Compatible solo en L0 (ejecución física no confirmada): {seqs(q.concurrency)} de {ctx} tokens {verb} "
             f"{float(kv) / GIB:.2f} GiB de KV y quedan {float(free) / GIB:.2f} GiB. "
-            f"Con este contexto caben hasta {seqs(n_max)}."
+            f"Cota lógica: hasta {seqs(n_max)}. "
+            + ("Reserva cero: margen del motor sin cuantificar." if q.runtime_reserve_gib == 0 else "Reserva declarada, no calibrada por esta herramienta.")
         )
     else:
         alt = f"caben hasta {seqs(n_max)} de {ctx}" if n_max else f"no cabe ninguna secuencia de {ctx}"
@@ -292,8 +293,11 @@ def plan(spec: ModelSpec, q: CapacityQuery) -> CapacityResult:
             f"{seqs(q.concurrency)} {'cabría' if q.concurrency == 1 else 'cabrían'} con hasta {_fmt_ctx(t_max) if t_max else 0} tokens."
         )
 
+    if any(note.startswith("Alcance textual:") for note in spec.notes):
+        verdict += " Alcance textual; no confirma el checkpoint multimodal completo."
+
     assumptions = [
-        f"VRAM {q.vram_gib} GiB x utilización {q.gpu_memory_utilization}",
+        f"VRAM de entrada {q.vram_gib} GiB x utilización {q.gpu_memory_utilization} (presupuesto declarado, no medición)",
         f"pesos en {q.weight_dtype}, KV en {q.kv_dtype}",
         f"páginas de {q.block_size} tokens por secuencia y capa",
         "capas sliding guardan min(T, W) tokens",

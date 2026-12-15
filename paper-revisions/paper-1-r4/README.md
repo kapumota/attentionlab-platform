@@ -21,9 +21,19 @@ BSTINPUTS="../../paper:${BSTINPUTS:-}" latexmk -pdf -halt-on-error -interaction=
 
 Se requiere TeX Live, BibTeX y las dependencias de la plantilla original. La bibliografía usa el estilo IEEEtran de `paper/`; los PNG históricos se leen desde `paper/figures/`.
 
-## Pendientes de esta revisión
+## Correcciones científicas de esta revisión
 
-- Confirmar y cerrar la declaración de IA en texto, figura y leyenda.
-- Evaluar y corregir la nomenclatura del proxy latente, las dimensiones, unidades y ventanas SWA sin alterar resultados históricos.
-- Comprobar referencias y compilar el PDF definitivo.
+- El proxy $2r$ representa estados latentes K/V separados; no modela MLA real. Se preservan ecuaciones, CSV y resultados originales.
+- Se explicitan $d_h$, $d=h_q d_h$, la dimensión por estado y los supuestos de uniformidad y divisibilidad.
+- Se distinguen GB decimales y GiB; los presupuestos no son capacidades nominales de GPU.
+- Se justifica el uso de ventanas SWA de 4096 y 8192 tokens en escenarios distintos.
+- La tabla de escenarios presenta explícitamente los parámetros de GQA y SWA.
+- Se delimita la implementación histórica respecto a la plataforma 3.0.0.
+- Se actualizan Pope et al. (MLSys 2023) y Duanmu et al. (COLM 2024) a las versiones publicadas. Los enlaces de Chen et al. y Gokhale et al. de ACL Anthology se contrastaron con su ficha bibliográfica. Las demás referencias no verificadas se conservan sin atribuirles una publicación arbitrada no comprobada.
+
+## Pendientes antes del envío
+
+- Confirmar la declaración de asistencia mediante IA durante la investigación original y la revisión actual, indicando herramientas, funciones y verificaciones realmente realizadas. Ajustar texto y figura de forma coherente.
+- Revisar visualmente el PDF final y las advertencias de maquetación.
+- Completar la comprobación de las referencias restantes y la política editorial de la revista.
 - Crear una etiqueta nueva solo cuando la revisión esté aprobada.

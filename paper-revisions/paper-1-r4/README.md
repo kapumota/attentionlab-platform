@@ -37,3 +37,9 @@ Se requiere TeX Live, BibTeX y las dependencias de la plantilla original. La bib
 - Revisar visualmente el PDF final y las advertencias de maquetación.
 - Completar la comprobación de las referencias restantes y la política editorial de la revista.
 - Crear una etiqueta nueva solo cuando la revisión esté aprobada.
+
+### Estado editorial
+
+Esta revisión se conserva como antecedente documental.
+La versión corregida para la EPG se encuentra en
+../paper-1-epg-correction/.

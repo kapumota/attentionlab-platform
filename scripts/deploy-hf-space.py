@@ -70,7 +70,7 @@ def stage_snapshot(root: Path, target: Path, source_sha: str | None) -> list[str
         f"---{about}---\n\n# Attention AI Lab\n\n"
         "Planificador L0, quince laboratorios y explorador de atención real en CPU.\n\n"
         "[Licencias y procedencia de modelos](docs/MODELOS_SPACE.md)\n\n"
-        "[Código, guía docente y evidencias](https://github.com/kapumota/attentionlab-ai)\n",
+        "[Código, guía docente y evidencias](https://github.com/kapumota/attentionlab-platform)\n",
         encoding="utf-8",
     )
     public = target / "apps/web/public"

@@ -174,7 +174,7 @@ function AttentionExplorer({ capture }: { capture: Capture }) {
       </p>
       <ul>
         <li><a href={`https://huggingface.co/${capture.model}/tree/${capture.revision}`}>Checkpoint fijado</a></li>
-        <li><a href="https://github.com/kapumota/attentionlab-ai/tree/main/validation/attention">Protocolo de captura</a></li>
+        <li><a href="https://github.com/kapumota/attentionlab-platform/tree/main/validation/attention">Protocolo de captura</a></li>
       </ul>
     </details>
   </div>;

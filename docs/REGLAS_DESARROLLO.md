@@ -37,7 +37,7 @@ La API expone solo `/api/health`, `/api/capacity/catalog`, `/api/capacity/plan` 
 
 ## Artículo
 
-Los archivos de `paper/`, `data/`, `docs/paper-revision-2026/` y los scripts de reproducción están protegidos por `scripts/verify-preservation-v3.py`. No se modifican.
+Los archivos de `paper/`, `data/`, `docs/paper-revision-2026/` y los scripts de reproducción están protegidos por `scripts/verify-preservation-v3.py`. No se modifican. Las revisiones editoriales nuevas se preparan en `paper-revisions/`, sin modificar los artefactos originales ni sus etiquetas. Cada revisión debe declarar su procedencia, alcance y estado editorial.
 
 ## Antes de entregar
 

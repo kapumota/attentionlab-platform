@@ -9,7 +9,7 @@ fi
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 context=$(cd "${1:-$root}" && pwd -P)
 cd "$root"
-IMAGE="attentionlab-ai:$(sed -n 's/^APP_VERSION = "\(.*\)"$/\1/p' apps/api/app/version.py)"
+IMAGE="attention-ai-lab:$(sed -n 's/^APP_VERSION = "\(.*\)"$/\1/p' apps/api/app/version.py)"
 if [[ "$context" == "$root" ]]; then
   unset EXPECTED_SOURCE_SHA
 else

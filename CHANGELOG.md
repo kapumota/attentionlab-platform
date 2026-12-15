@@ -2,6 +2,14 @@
 
 Entradas de la más reciente a la más antigua.
 
+#### v3.0.1 - Mantenimiento
+
+- Auditoría mensual de dependencias de solo lectura, sin actualización automática.
+- Carga diferida de laboratorios y KaTeX; los datos de atención real conservan su carga diferida.
+- Coherencia del versionado y del nombre del paquete privado raíz.
+- Límite HTTP por peer ASGI explícito en el contenedor, sin confiar en IP reenviada.
+- Entrada compatible al perfil CPU histórico y nombres de pruebas por comportamiento.
+
 #### v3.0.0 - Versión estable
 
 - Consolidación de las correcciones de RC6.

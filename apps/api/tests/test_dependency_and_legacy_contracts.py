@@ -1,4 +1,4 @@
-"""Reglas de la rc5: superficie pública mínima, dependencias fijadas y sin restos de la 1.x."""
+"""Superficie pública mínima, dependencias fijadas y ausencia de módulos retirados."""
 
 import re
 from pathlib import Path

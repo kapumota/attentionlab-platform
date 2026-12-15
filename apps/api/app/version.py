@@ -1,3 +1,3 @@
-"""Versión única de la aplicación. Health, OpenAPI y el frontend la leen de aquí."""
+"""Versión de referencia de la aplicación. Health y OpenAPI la leen de aquí."""
 
-APP_VERSION = "3.0.0"
+APP_VERSION = "3.0.1"

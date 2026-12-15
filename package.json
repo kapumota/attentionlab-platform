@@ -1,6 +1,6 @@
 {
-  "name": "attentionlab-ai",
-  "version": "3.0.0",
+  "name": "attentionlab-platform",
+  "version": "3.0.1",
   "private": true,
   "type": "module",
   "scripts": {

@@ -16,7 +16,7 @@ El producto responde una pregunta: ¿cabe el modelo X, con contexto T y N conver
 
 ## Terminología
 
-Usar «cabecera de atención» (attention head), «cabecera Q» y «cabecera KV» en la documentación, los laboratorios y la interfaz en español. Mantener los nombres técnicos en inglés en identificadores de código, configuraciones, contratos y fórmulas cuando corresponda. Conservar sin cambios los registros históricos y los artefactos científicos protegidos.
+Usar «cabecera de atención» (attention head), «cabecera Q» y «cabecera KV» en la documentación, los laboratorios y la interfaz en español. Mantener los nombres técnicos en inglés en identificadores de código, configuraciones, contratos y fórmulas cuando corresponda. Para los encabezados de archivos SafeTensors, usar «encabezado de archivo», no «cabecera de atención». Conservar sin cambios los registros históricos y los artefactos científicos protegidos, incluso si contienen terminología anterior.
 
 ## Fuentes de verdad
 
@@ -41,7 +41,7 @@ Los archivos de `paper/`, `data/`, `docs/paper-revision-2026/` y los scripts de 
 
 ## Mantenimiento controlado
 
-El software estable se mantiene mediante cambios pequeños, revisados por el responsable del repositorio. La auditoría mensual de seguridad (`security-audit.yml`) consulta vulnerabilidades de las dependencias fijadas, sin actualizar paquetes, escribir en el repositorio ni abrir ramas o PR. Una alerta requiere revisión y, si procede, un parche validado. Conservar las alertas de seguridad del proveedor.
+El software estable se mantiene mediante cambios pequeños, revisados por el responsable del repositorio. La auditoría mensual de seguridad (`security-audit.yml`) consulta vulnerabilidades de las dependencias fijadas, sin actualizar paquetes, escribir en el repositorio ni abrir ramas o PR. Una alerta requiere revisión y, si procede, un parche validado. Conservar las alertas de seguridad del proveedor. En repositorios públicos, GitHub puede desactivar los workflows programados tras 60 días de inactividad. Mantener Dependabot alerts activado sin habilitar actualizaciones automáticas ni PR de Dependabot. Comprobar mensualmente (y antes de cada publicación) que la auditoría sigue habilitada y que su última ejecución fue correcta; si se ha desactivado, reactivarla desde Actions y ejecutarla manualmente. Referencia: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows.
 
 Las campañas L2/L3 se desarrollan con sus propios protocolos, versiones de motores y evidencias. Los cambios en instrumentos de medición o plataforma requieren pruebas y trazabilidad; los resultados anteriores no se sobrescriben.
 

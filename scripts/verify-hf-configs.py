@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audita configs y cabeceras SafeTensors por revisión, sin cargar código ni pesos."""
+"""Audita configs y encabezados de archivos SafeTensors por revisión, sin cargar código ni pesos."""
 from __future__ import annotations
 
 import datetime as dt

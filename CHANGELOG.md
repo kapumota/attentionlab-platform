@@ -47,7 +47,7 @@ Entradas de la más reciente a la más antigua.
 #### v3.0.0-rc4 - Atención explicada y despliegue limpio
 
 - "Atención real" pasa de una tabla de números a un análisis por token: barras de atención, token dominante con y sin el primer token, nota sobre attention sink y atención perdida con una ventana deslizante.
-- Tokens sin el marcador `Ġ`; promedio de las 14 cabeceras como vista por defecto.
+- Tokens sin el marcador `Ġ`; promedio de las 14 cabezas como vista por defecto.
 - `validation/attention/capture.py --prompts-file` y `frases-dependencias.txt` para capturar frases con dependencias lejanas.
 - El despliegue poda `apps/` y `models/` en el Space; antes quedaban archivos de la 1.x que la imagen compilaba.
 - `CLAUDE.md` actualizado al paquete `attentionlab-core`; `RELEASE_NOTES.md` recupera la lista de pendientes.
@@ -56,7 +56,7 @@ Entradas de la más reciente a la más antigua.
 
 #### v3.0.0-rc3 - Atención real, paquete portátil y reproducción
 
-- Captura reproducible de dos forwards de Qwen, navegable por capa y cabecera en la app.
+- Captura reproducible de dos forwards de Qwen, navegable por capa y cabeza en la app.
 - `attentionlab-core` instalable sin dependencias externas.
 - Reproducción y verificación independiente de las 71 configuraciones desde el ZIP.
 - Instantánea de despliegue con commit padre y verificación de SHA; preserva los archivos remotos fuera del conjunto gestionado.

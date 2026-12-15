@@ -28,7 +28,7 @@ const AREAS: Array<{ id: Area; label: string }> = [
   { id: "research", label: "Investigación y reproducibilidad" }
 ];
 
-// Modelo por defecto con dimensiones contrastadas contra cabeceras SafeTensors.
+// Modelo por defecto con dimensiones contrastadas contra encabezados de archivos SafeTensors.
 export const DEFAULT_MODEL_ID = "qwen2.5-7b";
 
 export interface ModelChoice {

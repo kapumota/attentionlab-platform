@@ -14,6 +14,10 @@ El producto responde una pregunta: ¿cabe el modelo X, con contexto T y N conver
 4. Un resultado L2 que usa magnitudes reportadas por el motor como entrada (por ejemplo, las celdas de llama.cpp) solo valida lo que no tomó del motor. Dilo en la nota.
 5. Un modelo del catálogo sin `config.json` original verificado se muestra como "sin verificar" y no puede ser el modelo por defecto.
 
+## Terminología
+
+Usar «cabecera de atención» (attention head), «cabecera Q» y «cabecera KV» en la documentación, los laboratorios y la interfaz en español. Mantener los nombres técnicos en inglés en identificadores de código, configuraciones, contratos y fórmulas cuando corresponda. Conservar sin cambios los registros históricos y los artefactos científicos protegidos.
+
 ## Fuentes de verdad
 
 - Cálculo: `apps/api/attentionlab_core/` (paquete `attentionlab-core`, Python puro sin dependencias). `apps/api/app/core/capacity.py` y `model_spec.py` solo reexportan por compatibilidad; no agregues lógica ahí. `apps/web/src/capacity/core.ts` es una copia verificada por `npm run parity`.

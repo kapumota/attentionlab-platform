@@ -6,7 +6,7 @@ La app abre en Fundamentos matemáticos. Cada laboratorio conserva los parámetr
 |---|---|---|
 | Vectores y softmax | Suma de probabilidades 1 | Comparar puntajes con y sin desplazamiento de 1000 |
 | Self-attention y cross-attention | La única clave causal de la primera consulta tiene peso 1 | Explicar por qué cross-attention admite una matriz rectangular |
-| MHA, MQA, GQA, SWA y MLA | Para ocho tokens del ejemplo, GQA usa 512 valores, SWA 256 y MLA 320 | Variar las cabezas KV y comparar los bytes con BF16 |
+| MHA, MQA, GQA, SWA y MLA | Para ocho tokens del ejemplo, GQA usa 512 valores, SWA 256 y MLA 320 | Variar las cabeceras KV y comparar los bytes con BF16 |
 | RoPE | Producto escalar −0.5 con posiciones 0 y 1 | Desplazar ambas posiciones por igual |
 | Transformer y normalización | LayerNorm de (0,2) se aproxima a (−1,1) | Examinar el residual con una entrada constante |
 | MoE | Con x=2 y k=1 se activa el experto 0 | Cambiar signo y calcular el efecto sobre el router |

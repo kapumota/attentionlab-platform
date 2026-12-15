@@ -43,7 +43,7 @@ Lo que no se modela se declara: activaciones de prefill, CUDA graphs, workspace 
 
 La pestaña "Laboratorios" tiene 15 ejemplos calculables a mano en cuatro áreas: fundamentos matemáticos, arquitecturas, ingeniería de inferencia e investigación. Cada uno trae fórmula, algoritmo, código, ejercicio con solución y fuentes primarias. Son material de apoyo para entender de dónde salen los números del planificador. Guía docente en [docs/LABORATORIOS.md](docs/LABORATORIOS.md).
 
-La pestaña **Atención real** responde "¿a qué token mira el modelo?" con pesos reales de Qwen2.5 0.5B Instruct. Eliges un token y ves cómo reparte su atención, qué token pesa más, cuánto se lleva el primer token (attention sink) y cuánta atención quedaría fuera de una ventana deslizante. Hay 24 capas y 14 cabezas, más el promedio.
+La pestaña **Atención real** responde "¿a qué token mira el modelo?" con pesos reales de Qwen2.5 0.5B Instruct. Eliges un token y ves cómo reparte su atención, qué token pesa más, cuánto se lleva el primer token (attention sink) y cuánta atención quedaría fuera de una ventana deslizante. Hay 24 capas y 14 cabeceras, más el promedio.
 [Protocolo de captura](validation/attention/README.md)
 
 ## Ejecutar

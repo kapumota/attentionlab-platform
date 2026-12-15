@@ -1,6 +1,6 @@
 # Captura de atención real de Qwen2.5 0.5B Instruct
 
-Se ejecutaron dos forwards causales de [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775), con pesos Apache-2.0. La salida es un tensor de probabilidades de atención posteriores al softmax. Para cada secuencia se conservaron 24 capas, 14 cabezas Q y las matrices consulta × clave. El modelo utiliza dos grupos KV.
+Se ejecutaron dos forwards causales de [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775), con pesos Apache-2.0. La salida es un tensor de probabilidades de atención posteriores al softmax. Para cada secuencia se conservaron 24 capas, 14 cabeceras Q y las matrices consulta × clave. El modelo utiliza dos grupos KV.
 
 La ejecución usó CPU, PyTorch 2.9.1+cpu, Transformers 4.57.6, FP32, atención eager y `use_cache=False`. La app lee el JSON al abrir la pestaña y muestra valores redondeados a cuatro decimales. Capturar los pesos de atención ofrece una observación de esos dos forwards. Su uso como atribución causal de la salida requeriría una evaluación aparte. La captura tampoco mide VRAM ni rendimiento.
 

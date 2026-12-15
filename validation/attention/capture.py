@@ -83,7 +83,7 @@ def main() -> None:
             raise SystemExit("entre 1 y 12 frases de hasta 200 caracteres")
     data = capture(args.snapshot, prompts)
     args.output.write_text(json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n")
-    print(f"{len(data['examples'])} capturas · 24 capas · 14 cabezas Q · "
+    print(f"{len(data['examples'])} capturas · 24 capas · 14 cabeceras Q · "
           f"SHA-256 {hashlib.sha256(args.output.read_bytes()).hexdigest()}")
 
 

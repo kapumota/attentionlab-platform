@@ -1,6 +1,6 @@
-# Attention AI Lab 3.0.0
+# Attention AI Lab 3.0.1
 
-Versión preparada para el cierre de ingeniería de software.
+Versión correctiva preparada para validación y publicación. Conserva la base estable 3.0.0, sus etiquetas y resultados científicos. Incorpora mantenimiento de seguridad, carga diferida de laboratorios y consistencia de versión.
 
 ## Funcionalidades
 
@@ -25,7 +25,7 @@ La publicación requiere:
 ## Límites de la evidencia científica
 
 - L0: contabilidad analítica.
-- L1: validación del modelo lógico del articulo.
+- L1: validación del modelo lógico del artículo.
 - L2: piloto llama.cpp en CPU; vLLM pendiente.
 - L3: mediciones NVML en GPU pendientes.
 - Cinco modelos con acceso restringido pendientes de verificar.

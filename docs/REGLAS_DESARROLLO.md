@@ -22,7 +22,7 @@ Usar «cabecera de atención» (attention head), «cabecera Q» y «cabecera KV�
 
 - Cálculo: `apps/api/attentionlab_core/` (paquete `attentionlab-core`, Python puro sin dependencias). `apps/api/app/core/capacity.py` y `model_spec.py` solo reexportan por compatibilidad; no agregues lógica ahí. `apps/web/src/capacity/core.ts` es una copia verificada por `npm run parity`.
 - Catálogo: `apps/api/app/core/catalog.py`. Tras editarlo, ejecutar `PYTHONPATH=apps/api python scripts/export-model-catalog.py`.
-- Versión: `apps/api/app/version.py`. `apps/api/pyproject.toml` debe declarar la misma versión en formato PEP 440 (por ejemplo `3.0.0-rc6` se escribe `3.0.0rc6`); una prueba lo verifica.
+- Versión: `apps/api/app/version.py` es la referencia; los manifiestos npm y Docker Compose deben coincidir. El frontend lee su versión del manifiesto web. `apps/api/pyproject.toml` debe declarar la misma versión en formato PEP 440 (por ejemplo `3.0.0-rc6` se escribe `3.0.0rc6`); una prueba lo verifica.
 - Atención real: `apps/web/src/data/real-attention.json`, generado solo con `validation/attention/capture.py` sobre el checkpoint fijado. No se edita a mano.
 
 ## Dependencias
@@ -38,6 +38,14 @@ La API expone solo `/api/health`, `/api/capacity/catalog`, `/api/capacity/plan` 
 ## Artículo
 
 Los archivos de `paper/`, `data/`, `docs/paper-revision-2026/` y los scripts de reproducción están protegidos por `scripts/verify-preservation-v3.py`. No se modifican. Las revisiones editoriales nuevas se preparan en `paper-revisions/`, sin modificar los artefactos originales ni sus etiquetas. Cada revisión debe declarar su procedencia, alcance y estado editorial.
+
+## Mantenimiento controlado
+
+El software estable se mantiene mediante cambios pequeños, revisados por el responsable del repositorio. La auditoría mensual de seguridad (`security-audit.yml`) consulta vulnerabilidades de las dependencias fijadas, sin actualizar paquetes, escribir en el repositorio ni abrir ramas o PR. Una alerta requiere revisión y, si procede, un parche validado. Conservar las alertas de seguridad del proveedor.
+
+Las campañas L2/L3 se desarrollan con sus propios protocolos, versiones de motores y evidencias. Los cambios en instrumentos de medición o plataforma requieren pruebas y trazabilidad; los resultados anteriores no se sobrescriben.
+
+El perfil CPU canónico permanece en `paper/profile_pytorch_memory.py`; la entrada de la raíz delega en ese archivo y escribe por defecto en `validation/results/`. Usar `--output` para nuevas salidas fuera de los datos históricos.
 
 ## Antes de entregar
 

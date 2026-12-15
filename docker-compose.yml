@@ -1,7 +1,7 @@
 services:
   attention-ai-lab:
     build: .
-    image: attention-ai-lab:3.0.0
+    image: attention-ai-lab:3.0.1
     ports:
       - "7860:7860"
     environment:

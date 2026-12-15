@@ -24,4 +24,4 @@ python validation/attention/capture.py /ruta/al/snapshot apps/web/src/data/real-
   --prompts-file validation/attention/frases-dependencias.txt
 ```
 
-Después actualiza el hash esperado en `apps/api/tests/test_v3_rc3_release.py` y el número de ejemplos. La interfaz admite cualquier cantidad de frases sin cambios.
+Después actualiza el hash esperado en `apps/api/tests/test_attention_provenance_and_deployment.py` y el número de ejemplos. La interfaz admite cualquier cantidad de frases sin cambios.

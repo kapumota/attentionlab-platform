@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "attentionlab-core"
-version = "3.0.0"
+version = "3.0.1"
 description = "Dependency-free analytical attention and KV-cache planning"
 license = "MIT"
 license-files = ["LICENSE"]

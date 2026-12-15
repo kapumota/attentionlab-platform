@@ -1,13 +1,14 @@
 import { lazy, Suspense, useMemo, useState } from "react";
 import { CapacityView } from "./views/CapacityView";
 import { CacheView } from "./views/CacheView";
-import { LearningView } from "./views/LearningView";
+import { version } from "../package.json";
 import { MethodView } from "./views/MethodView";
 import { DEFAULT_QUERY, specFromHfConfig, type CapacityQuery, type ModelSpec } from "./capacity/core";
 import { MODELS } from "./capacity/catalog";
 
 import type { Area } from "./labs/curriculum";
 
+const LearningView = lazy(() => import("./views/LearningView").then(module => ({ default: module.LearningView })));
 const RealAttentionView = lazy(() => import("./views/RealAttentionView"));
 
 type View = "capacity" | "cache" | "labs" | "real-attention" | "method";
@@ -113,7 +114,9 @@ export function App() {
                 <button key={a.id} type="button" aria-pressed={area === a.id} onClick={() => setArea(a.id)}>{a.label}</button>
               ))}
             </nav>
-            <LearningView key={area} area={area} />
+            <Suspense fallback={<p role="status">Cargando laboratorios…</p>}>
+              <LearningView key={area} area={area} />
+            </Suspense>
           </>
         )}
         {view === "real-attention" && <Suspense fallback={<p role="status">Cargando captura de atención…</p>}>
@@ -123,7 +126,7 @@ export function App() {
       </main>
 
       <footer className="foot">
-        Attention AI Lab v3.0.0 · Cálculo analítico L0 en el navegador · API en <a href="./docs">/docs</a> ·{" "}
+        Attention AI Lab v{version} · Cálculo analítico L0 en el navegador · API en <a href="./docs">/docs</a> ·{" "}
         <a href="https://github.com/kapumota/attentionlab-platform">código</a>
       </footer>
     </div>

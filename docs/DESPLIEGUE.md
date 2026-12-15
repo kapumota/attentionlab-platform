@@ -19,7 +19,7 @@ bash scripts/validate-docker.sh
 
 ## Límites de la API pública
 
-El frontend servido por FastAPI y el proxy Vite son del mismo origen. Para clientes web de otro origen, configurar `ATTENTIONLAB_CORS_ORIGINS` con una lista de orígenes completos separados por comas (sin comodín). No es un mecanismo de autenticación. Los POST a `/api/` tienen un máximo de 256 KiB y un límite por proceso de 120 solicitudes por peer ASGI y 600 globales en una ventana fija de 60 segundos. La respuesta 429 incluye `Retry-After`. No se interpretan cabeceras de IP en el middleware; configurar los proxies de confianza en el servidor ASGI. Detrás de un proxy compartido el límite por peer puede agrupar clientes; no sustituye el control distribuido de un proxy perimetral.
+El frontend servido por FastAPI y el proxy Vite son del mismo origen. Para clientes web de otro origen, configurar `ATTENTIONLAB_CORS_ORIGINS` con una lista de orígenes completos separados por comas (sin comodín). No es un mecanismo de autenticación. Los POST a `/api/` tienen un máximo de 256 KiB y un límite por proceso de 120 solicitudes por peer ASGI y 600 globales en una ventana fija de 60 segundos. La respuesta 429 incluye `Retry-After`. El contenedor ejecuta Uvicorn con `--no-proxy-headers`; no se aceptan cabeceras de IP reenviadas como identidad del cliente. Detrás de un proxy compartido, varios usuarios pueden compartir el límite de 120 POST/minuto. No se ha medido la distribución de peers del Space. Los límites se mantienen hasta disponer de evidencia operativa; no equivalen a cuotas por usuario ni sustituyen el control distribuido del proxy perimetral.
 
 Se conserva el identificador público `kapumota/attentio-ai-lab` por compatibilidad con enlaces publicados.
 

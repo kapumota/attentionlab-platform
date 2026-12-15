@@ -7,7 +7,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 CSV_PATH = REPO_ROOT / "data" / "pytorch_memory_profile.csv"
-SCRIPT_PATH = REPO_ROOT / "profile_pytorch_memory.py"
+SCRIPT_PATH = REPO_ROOT / "paper/profile_pytorch_memory.py"
 
 
 def _rows() -> list[dict[str, str]]:
@@ -67,3 +67,18 @@ def test_script_documenta_y_materializa_la_medicion_cpu() -> None:
     assert "tensor.untyped_storage().nbytes()" in text
     assert "process.memory_info().rss" in text
     assert "statistics.median" in text
+
+
+def test_root_profile_delegates_to_preserved_script(monkeypatch):
+    import runpy
+    import sys
+    from unittest.mock import Mock
+
+    launcher = REPO_ROOT / "profile_pytorch_memory.py"
+    original_run_path = runpy.run_path
+    target = Mock()
+    monkeypatch.setattr(runpy, "run_path", target)
+    monkeypatch.setattr(sys, "argv", [str(launcher)])
+    original_run_path(str(launcher), run_name="__main__")
+    target.assert_called_once_with(str(SCRIPT_PATH), run_name="__main__")
+    assert sys.argv[-2:] == ["--output", str(REPO_ROOT / "validation/results/pytorch_memory_profile.csv")]

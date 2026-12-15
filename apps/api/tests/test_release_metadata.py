@@ -1,4 +1,4 @@
-"""Coherencia de versión y reglas documentales de la rc4."""
+"""Coherencia de versiones y contratos documentales."""
 
 import re
 from pathlib import Path
@@ -24,3 +24,14 @@ def test_release_notes_keep_publication_checklist():
     assert APP_VERSION in text
     for item in ("Docker", "Sync to Hugging Face Space", "vLLM", "NVML", "acceso restringido"):
         assert item in text, item
+
+
+def test_all_public_version_fields_agree():
+    import json
+    for path in ("package.json", "apps/web/package.json", "apps/web/package-lock.json"):
+        content = json.loads((ROOT / path).read_text(encoding="utf-8"))
+        assert content["version"] == APP_VERSION, path
+        if path.endswith("package-lock.json"):
+            assert content["packages"][""]["version"] == APP_VERSION
+    assert f"image: attention-ai-lab:{APP_VERSION}" in (ROOT / "docker-compose.yml").read_text()
+    assert '--no-proxy-headers' in (ROOT / "Dockerfile").read_text()
